@@ -1,9 +1,9 @@
 {
   "name": "sbs-free-vod-downloader",
-  "version": "0.3.3",
+  "version": "0.4.4",
   "private": true,
   "main": "main.cjs",
   "scripts": {
-    "test": "node --test core.test.cjs quality.test.cjs bridge.test.cjs queue.test.cjs date-stop.test.cjs stability.test.cjs temp-files.test.cjs manual-list.test.cjs manual-page.test.cjs workspace.test.cjs"
+    "test": "node --test core.test.cjs quality.test.cjs bridge.test.cjs queue.test.cjs date-stop.test.cjs stability.test.cjs temp-files.test.cjs manual-list.test.cjs manual-page.test.cjs workspace.test.cjs annual.test.cjs"
   }
 }

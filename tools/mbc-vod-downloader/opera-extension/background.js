@@ -1,3 +1,4 @@
+if(typeof importScripts==='function')importScripts('official.js');
 function allowedAPI(value){try{const u=new URL(value);return u.protocol==='https:'&&((u.hostname==='playvod.imbc.com'&&/^\/(?:api\/ContentList_Templete|templete\/(?:VodList|VodView)|NowFree\/(?:FreePlay|)|Vod\/VodPlay)\/?$/i.test(u.pathname))||(u.hostname==='mediaapi.imbc.com'&&/^\/Player\/(?:Free)?(?:PlayerUtil|PlayURLUtil)$/.test(u.pathname))||(u.hostname==='program.imbc.com'&&u.pathname!=='/')||(u.hostname==='m.imbc.com'&&/^\/(?:program|vod)\//i.test(u.pathname)));}catch{return false;}}
 const isPage=value=>{try{const u=new URL(value);return u.protocol==='https:'&&['playvod.imbc.com','program.imbc.com','www.imbc.com','m.imbc.com'].includes(u.hostname);}catch{return false;}};
 const helpers=new Map(),helperLoads=new Map(),ownedHelpers=new Map(),documentHelpers=new Set(),documentReads=new Map(),inflight=new Set();
@@ -186,6 +187,10 @@ async function executeTask(task,config,sourceTab){
   try{
     const media=task.format==='binary';
     if(!(media?allowedMediaURL(task.url):allowedAPI(task.url)))throw Error('지원하지 않는 요청 주소입니다.');
+    if(task.format==='official'){
+      const data=await officialTask(task,config);
+      await post(config,'/result',{id:task.id,data});return;
+    }
     if(media&&(Object.keys(task.headers||{}).some(k=>k!=='Range')||!/^bytes=\d+-\d*$/.test(task.headers?.Range||'')))throw Error('잘못된 영상 범위 요청입니다.');
     if(task.format==='text'){const data=await documentHTML(task.url);await post(config,'/result',{id:task.id,data});return;}
     // All media and playback JSON use the MBC page's browser network path.
@@ -202,7 +207,7 @@ async function handle(message,sender){
   await cleanupHelpers();
   const page=tabURL(sender.url)||tabURL(sender.tab?.url);if(!page)return {};
   if(message.type==='pair'){
-    if(page.hostname!=='127.0.0.1'||page.pathname!=='/mbc-connect')throw Error('연결 페이지가 아닙니다.');
+    if(page.hostname!=='127.0.0.1'||!['/mbc-connect','/mbc-official-connect'].includes(page.pathname))throw Error('연결 페이지가 아닙니다.');
     const port=Number(page.port),key=message.key;if(!(port>0&&port<65536)||!/^[a-f0-9]{48}$/.test(key))throw Error('연결 정보가 올바르지 않습니다.');
     await chrome.storage.local.set({mbcBridge:{port,key,page:message.target,tabId:sender.tab.id}});return {ok:true};
   }
@@ -211,8 +216,14 @@ async function handle(message,sender){
   try{
     const {mbcBridge:config}=await chrome.storage.local.get('mbcBridge');if(!config)return {unpaired:true};
     const active=await chrome.tabs.query({active:true,lastFocusedWindow:true});
-    if(active[0]?.id===sender.tab.id||!isPage(config.page)){config.page=sender.tab.url||sender.url;config.tabId=sender.tab.id;await chrome.storage.local.set({mbcBridge:config});}
-    const reply=await post(config,'/next',{page:config.page,mediaRelay:true,extensionVersion:chrome.runtime.getManifest?.()?.version||'',limit:Math.max(0,8-inflight.size)});
+    if(active[0]?.id===sender.tab.id||!isPage(config.page)){
+      const visible=tabURL(message.page);
+      const current=visible?.origin===page.origin&&visible.pathname===page.pathname?visible.href:(sender.tab.url||sender.url);
+      if(config.page!==current||config.tabId!==sender.tab.id){
+        config.page=current;config.tabId=sender.tab.id;await chrome.storage.local.set({mbcBridge:config});
+      }
+    }
+    const reply=await post(config,'/next',{page:config.page,mediaRelay:true,qualitySelection:true,official:!!chrome.downloads?.search,extensionVersion:chrome.runtime.getManifest?.()?.version||'',limit:Math.max(0,8-inflight.size)});
     const tasks=reply.tasks||(reply.task?[reply.task]:[]),work=[];
     for(const task of tasks){if(inflight.has(task.id))continue;inflight.add(task.id);work.push(executeTask(task,config,sender.tab));}
     // Requests run in parallel while heartbeats keep the bridge connected.

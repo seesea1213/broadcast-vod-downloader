@@ -13,6 +13,29 @@ class ProgrammeQueue {
     }
     this.change();this.pump();return affected;
   }
+  // Hold only queued rows. Never signal, pause or replace a running transfer.
+  holdYear(group,year){
+    if(typeof year!=='string'||!/^\d{4}$/.test(year))throw Error('방송 연도를 확인하세요.');
+    let count=0;
+    for(const j of this.jobs()){
+      if(j.programId!==group||j.year!==year||j.status!=='대기'||this.tasks.has(j))continue;
+      Object.assign(j,{status:'중단',yearHeld:true,detail:'연도별 대기분 보류'});
+      count++;
+    }
+    return count;
+  }
+  resumeCandidates(group,year,heldOnly){
+    if(year!==undefined&&(typeof year!=='string'||!/^\d{4}$/.test(year)))throw Error('방송 연도를 확인하세요.');
+    if(heldOnly&&year===undefined)throw Error('보류한 연도를 선택하세요.');
+    if(this.running&&this.stopped)throw Error('전체 중단 처리 중입니다.');
+    const rows=this.jobs().filter(j=>j.programId===group);
+    if(rows.some(j=>this.tasks.has(j)&&(j.stopAfterCurrent||j.cancelRequested)))
+      throw Error('이 방송의 중단 처리가 끝난 뒤 재개하세요.');
+    if(year===undefined&&rows.some(j=>this.tasks.has(j)||j.status==='대기'))
+      throw Error('진행 중에는 연도별로 재개하세요.');
+    return rows.filter(j=>!this.tasks.has(j)&&(year===undefined||j.year===year)&&
+      (heldOnly?j.status==='중단'&&j.yearHeld:year===undefined||!j.yearHeld));
+  }
   pauseGroup(group){
     for(const job of this.jobs())if(this.group(job)===group){
       if(job.status==='대기'){job.status='중단';job.detail='현재 회차 완료 후 다음 회차부터 중단합니다.';}

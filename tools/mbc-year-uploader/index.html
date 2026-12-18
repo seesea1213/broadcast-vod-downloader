@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src data:; object-src 'none'; base-uri 'none'">
+<title>MBC 연도별 업로더 0.1.1</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="ui.js"></script>
+</head>
+<body>
+<header><div class="logo">MBC</div><b>연도별 업로더</b><span class="version">v0.1.1</span><span class="spacer"></span><span id="sync">다운로더 연결 중</span><button id="refresh">목록 새로고침</button></header>
+<main>
+<aside>
+<div class="title"><h2>다운로드 보관함</h2><span id="groupCount"></span></div>
+<label for="program" class="label">프로그램</label>
+<select id="program"></select>
+<div class="row small"><span>방송 연도</span><span>완료 파일</span></div>
+<div id="groups"></div>
+<p class="muted">MBC 다운로더의 완료 기록을 읽습니다. 전송 중인 영상은 첨부하지 않습니다.</p>
+</aside>
+<section>
+<div id="empty">MBC 다운로더에서 연도별 저장을 완료하면 여기에 표시됩니다.</div>
+<div id="editor" hidden>
+<div class="title"><h2>게시글 작성</h2><span id="state"></span><span class="spacer"></span><button id="preview">게시글 미리보기</button></div>
+<div class="row"><label for="title">제목</label><button class="link" id="reset">기본 제목 복원</button></div>
+<input id="title" autocomplete="off" placeholder="등록할 제목을 입력하세요">
+<div class="row"><label for="body">대표 이미지와 방송 소개</label><button class="link" id="reload">MBC에서 다시 가져오기</button></div>
+<div class="media">
+<div id="imageBox"><span id="imgLabel">공식 이미지 확인 중</span><img alt="프로그램 대표 이미지" id="image" hidden></div>
+<textarea id="body" placeholder="MBC 공식 프로그램 소개가 여기에 표시됩니다."></textarea>
+</div>
+<div class="row source"><span id="source"></span><button class="link" id="restoreBody">원문 복원</button><button id="fix" class="link">공식 주소 지정</button></div>
+<div class="files row"><div><strong id="total"></strong><p id="remaining"></p></div><button id="openFiles">첨부 확인</button></div>
+<label for="board">H-DISK 게시판</label>
+<div class="row board"><select id="board"><option value="">게시판을 불러와 선택하세요</option></select><button id="loadBoards">게시판 조회</button></div>
+</div>
+<footer><div id="notice" role="status"></div><button id="save">초안 저장</button><button id="publish" class="primary" disabled>등록 확인</button><button id="check" hidden>결과 조회</button></footer>
+</section>
+</main>
+<dialog id="files"><div class="title"><h2>첨부할 영상</h2><button data-close>닫기</button></div><p id="location"></p><div id="fileRows"></div></dialog>
+<dialog id="previewBox"><div class="title"><h2 id="previewTitle"></h2><button data-close>닫기</button></div><img id="previewImg" alt="대표 이미지"><p id="previewText"></p><small id="previewCount"></small></dialog>
+<dialog id="home"><h2>MBC 공식 프로그램 홈페이지</h2><p>프로그램 홈페이지 주소를 입력하세요.</p><input id="homepage" placeholder="https://program.imbc.com/goldfish"><div class="row"><button data-close>취소</button><button id="applyHome" class="primary">불러오기</button></div></dialog>
+</body></html>

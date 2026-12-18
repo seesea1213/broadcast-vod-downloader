@@ -1,11 +1,13 @@
 from pathlib import Path
-import shutil, zipfile, json
+import shutil, zipfile, json, os
 
 root = Path(__file__).resolve().parent
 workspace = root.parents[1]
 runtime = workspace / 'tools/desktop-transfer/node_modules/electron/dist'
 version = json.loads((root / 'package.json').read_text(encoding='utf-8'))['version']
-dest = workspace / ('exports/SBS_FreeVOD_v' + version.replace('.', '_'))
+output = Path(os.environ.get('SBS_OUTPUT_DIR') or workspace / 'exports')
+output.mkdir(parents=True, exist_ok=True)
+dest = output / ('SBS_FreeVOD_v' + version.replace('.', '_'))
 if dest.exists():
     raise SystemExit('Output exists; select a new version before rebuilding.')
 for name in ['yt-dlp.exe', 'ffmpeg.exe']:
@@ -15,7 +17,7 @@ shutil.copytree(runtime, dest)
 (dest / 'electron.exe').rename(dest / 'SBSFreeVOD.exe')
 app = dest / 'resources/app'
 app.mkdir(parents=True, exist_ok=True)
-for name in ['html-text.cjs', 'html-entities.json', 'state-updates.cjs', 'process-runner.cjs', 'temp-files.cjs', 'workspace.cjs', 'package.json', 'main.cjs', 'preload.cjs', 'core.cjs', 'bridge.cjs', 'queue.cjs', 'renderer.cjs', 'index.html', 'style.css']:
+for name in ['annual.cjs', 'html-text.cjs', 'html-entities.json', 'state-updates.cjs', 'process-runner.cjs', 'temp-files.cjs', 'workspace.cjs', 'package.json', 'main.cjs', 'preload.cjs', 'core.cjs', 'bridge.cjs', 'queue.cjs', 'renderer.cjs', 'index.html', 'style.css']:
     shutil.copy2(root / name, app / name)
 shutil.copytree(root / 'bin', app / 'bin')
 shutil.copytree(root / 'plugins', app / 'plugins', ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))

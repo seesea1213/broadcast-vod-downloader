@@ -1,0 +1,63 @@
+*{box-sizing:border-box}
+:root{font:14px/1.5 'Malgun Gothic',sans-serif;color:#172b47;background:#f0f4f9;--blue:#2058cc;--muted:#566a83;--border:#dbe3ef}
+body{margin:0;display:flex;height:100vh;flex-direction:column;overflow:hidden}
+header,.title,.row,footer,.year{display:flex;align-items:center;gap:10px}
+header{color:white;background:#122947;padding:14px 24px;font-size:18px}
+.logo{font:900 24px Arial;letter-spacing:-1px}
+.version,#sync{font-size:12px;color:#cadbf2}
+.spacer{flex:1}
+header button{background:#26456e;border-color:#406591;color:white}
+main{display:grid;grid-template-columns:280px 1fr;gap:18px;flex:1;min-height:0;max-width:1530px;width:100%;margin:auto;padding:18px 22px}
+section,aside{background:white;border:1px solid var(--border);border-radius:13px;padding:18px;display:flex;flex-direction:column;min-height:0;min-width:0}
+section{padding:0}
+#editor{overflow:auto;flex:1;min-height:0;padding:18px 22px}
+#empty{flex:1;color:var(--muted);padding:90px 30px;text-align:center}
+.title{min-height:36px;margin-bottom:10px}
+h2{font-size:18px;letter-spacing:-.5px;margin:0}
+.row,footer,.year{justify-content:space-between}
+button,input,select,textarea{font:inherit;color:inherit;background:white;min-width:0;border:1px solid #c8d4e5;padding:8px 11px;border-radius:7px}
+button{font-size:13px;cursor:pointer;font-weight:600;white-space:nowrap}
+button:hover:not(:disabled){color:#114dc8;background:#f1f6ff;border-color:#8caae7}
+button:disabled{opacity:.46;cursor:default}
+.primary{background:var(--blue);border-color:var(--blue);color:white;padding:10px 20px}
+.link{border:none;color:var(--blue);padding:5px;font-size:12px}
+select,input{width:100%}
+select{cursor:pointer}
+input:focus,textarea:focus,select:focus,button:focus-visible{outline:2px solid #759fff;outline-offset:1px}
+label{display:block;font-weight:700;font-size:13px}
+.label,.small{margin:10px 0}
+.small,.muted,small,.source,#location{color:var(--muted);font-size:12px}
+.small{margin:20px 4px 8px}
+#groups{flex:1;overflow:auto}
+.year{width:100%;text-align:left;border:1px solid transparent;margin-bottom:6px;font-weight:400;padding:13px 10px}
+.year b{font-size:15px}
+.year span{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.year.active{background:#ebf2ff;border-color:#a9c3ff;color:#154cb7}
+.muted{padding-top:15px;margin:10px 0 0;border-top:1px solid var(--border)}
+#groupCount,#state{background:#eff4fa;color:#466083;font-weight:600;font-size:12px;padding:4px 9px;border-radius:20px}
+#state.done{background:#dcf7ea;color:#086847}
+#title{font-size:17px;font-weight:600;margin:3px 0 12px;padding:10px 13px}
+.media{display:grid;grid-template-columns:42% 1fr;gap:14px;margin-top:6px}
+#imageBox{min-height:144px;display:grid;place-items:center;background:#edf2f8;border-radius:9px;overflow:hidden;aspect-ratio:16/9;font-size:12px;color:var(--muted);width:100%;align-self:center}
+img{display:block;width:100%;object-fit:contain}
+[hidden]{display:none!important}
+#image{height:100%;min-height:0}
+textarea{width:100%;resize:none;font-size:13px;line-height:1.65;min-height:144px}
+.source{margin:4px 0 12px;gap:5px}
+#source{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.files{background:#f4f7fb;border:1px solid #e3eaf4;border-radius:9px;padding:12px 15px;margin-bottom:14px}
+.files p{font-size:12px;color:var(--muted);margin:3px 0 0}
+.board{margin-top:6px}
+footer{border-top:1px solid var(--border);padding:15px 22px}
+#notice{flex:1;color:#325486;font-size:13px;overflow-wrap:anywhere;max-height:64px;overflow:auto}
+#notice.warn{color:#a13b0d}
+dialog{color:inherit;border:0;border-radius:14px;width:640px;max-height:82vh;padding:22px 26px;overflow:auto}
+dialog::backdrop{background:#0b224e66}
+dialog .title{justify-content:space-between}
+dialog h2,#location,#previewText,.name{overflow-wrap:anywhere}
+#fileRows .row{padding:11px 3px;border-top:1px solid var(--border)}
+#fileRows small{white-space:nowrap}
+#previewText{white-space:pre-wrap}
+#previewImg{max-width:584px;margin:18px auto}
+#home .row{margin-top:16px}
+@media(max-height:700px){main{padding:10px 15px}header{padding:8px 20px}footer{padding:9px 18px}#editor{padding:10px 16px}.files{padding:8px 12px;margin-bottom:8px}}

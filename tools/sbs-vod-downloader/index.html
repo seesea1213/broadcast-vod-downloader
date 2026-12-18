@@ -1,18 +1,55 @@
-<!doctype html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'"><title>SBS 무료 회차 다운로더</title><link rel="stylesheet" href="style.css"></head>
-<body><header><input id="url" aria-label="SBS 사이트 주소" value="https://allvod.sbs.co.kr/free"><button id="go">Opera 열기·연결</button></header><aside>
-<h1>SBS Opera 무료 회차 다운로더 <small>v0.3.3</small></h1>
-<p class="hint">Opera 무료 VPN으로 주소 확인 → 이 프로그램은 일반 회선으로 영상 다운로드. hide.me 등 PC 전체 VPN은 꺼두세요.</p>
-<details><summary>처음 한 번: Opera 연동 설치</summary><p>아래 「확장 기능 폴더」를 열고 경로를 확인하세요. 「Opera 확장 기능」에서 개발자 모드를 켠 뒤 「압축 해제된 확장 기능 로드」로 그 폴더를 선택하세요. 설치 후 상단 Opera 열기·연결을 누르세요.</p><div class="row"><button id="extensionFolder">확장 기능 폴더</button><button id="extensions">Opera 확장 기능</button></div></details>
-<p id="connected" role="status">Opera 연결 대기</p>
-<p class="hint">Opera에서 프로그램 탭을 선택한 뒤 아래 버튼을 누르면 전체 무료 회차를 불러옵니다. 주소가 바뀌어도 목록은 자동 갱신하지 않습니다.</p>
-<div class="row"><button id="load" class="primary">현재 프로그램 전체 회차</button><button id="cancelList" hidden>목록 중단</button></div>
-<div id="message" role="status"></div>
-<section><div class="row"><button id="folder">기본 저장 폴더</button><button id="programFolder">이 방송 저장 폴더</button><button id="openFolder">폴더 열기</button></div><p id="folderPath" class="path">저장 폴더를 선택해주세요.</p><p id="programFolderPath" class="path"></p>
-<div class="row wrap"><label>동시 방송 수 <input id="parallelPrograms" type="number" value="2" min="1" max="2" step="1"></label><label>회차별 동시 조각 수 <input id="concurrent" type="number" value="8" min="1" max="8" step="1"></label><button id="ffmpeg">FFmpeg 선택</button></div><p id="runningCount" class="hint"></p><p class="hint">한 방송에서 회차를 추가한 뒤 Opera에서 다른 방송을 열어 추가하세요. 방송별 한 회차씩 동시에 받고, 지정한 저장 폴더로 각각 저장합니다. 받은 조각은 순서대로 합쳐 정리하며, 중단한 회차는 기록을 확인해 이어받습니다.</p></section>
-<section><div class="row"><strong id="program">무료 회차 목록</strong><span id="count"></span></div><input id="search" placeholder="회차 번호 또는 제목 검색" aria-label="회차 검색">
-<div class="row wrap"><button id="all">표시 회차 전체 체크</button><button id="none">전체 해제</button><button id="older">선택 회차부터 이전 회차 체크</button></div>
-<p class="hint">회차 제목을 눌러 기준 회차를 선택하세요. 체크박스로 개별 선택도 가능합니다.</p><div id="episodes" class="list" role="list"></div>
-<div class="row"><button id="start" class="primary">체크한 회차 다운로드 (0건)</button><button id="link">선택 회차 주소 저장</button></div></section>
-<section><div class="row"><strong>작업 목록</strong><button id="stop">전체 다운로드 중단</button><button id="clear">끝난 작업 지우기</button></div><div id="jobs"></div></section>
-<p class="hint">화질: 무료 전체 영상 기준 1080p → 720p → 480p 순으로 자동 선택합니다. Opera의 SBS 탭을 열어두세요. 주소는 매 회차 다운로드 직전에 새로 요청합니다. 완료한 파일은 다시 받지 않습니다.</p>
-</aside><script src="renderer.cjs"></script></body></html>
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'">
+<title>SBS 연도별 다운로더 0.4.4</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="renderer.cjs"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><b>SBS</b> 연도별 다운로더 <small>v0.4.4</small></div>
+  <div id="connected"></div>
+  <button id="setup">속도 · 연동</button><button id="go">Opera 연결 ↗</button>
+</header>
+<main>
+  <section class="controls">
+    <div class="line"><label for="url">프로그램</label><input id="url" placeholder="SBS 주소를 입력하고 Opera 연결을 누르세요" spellcheck="false"><button id="load" class="blue">현재 탭 회차 불러오기</button><button id="cancelList" hidden>조회 중단</button></div>
+    <div class="line"><label>저장 위치</label><span id="folderPath"></span><button id="folder">기본 폴더</button><button id="programFolder">방송 전용 폴더</button><button id="openFolder">열기 ↗</button></div>
+  </section>
+  <div id="message" role="status"></div>
+  <div class="panes">
+    <section class="library">
+      <div class="heading"><h2 id="program">방송 회차</h2><span id="count"></span></div>
+      <div class="line"><select id="year" aria-label="방송 연도"><option value="">전체 연도</option></select><input type="search" id="search" placeholder="회차 · 제목 검색" aria-label="회차 검색"></div>
+      <div class="line toolbar"><button id="all">목록 전체 선택</button><button id="none">선택 해제</button><button id="older" disabled>기준까지 선택</button><span>무료 · 오래된 순</span></div>
+      <div id="episodes" class="scroll"></div>
+      <div class="foot"><span id="selected"></span><button id="link" disabled>회차 주소 저장</button><button id="start" class="blue">자동 받기</button></div>
+    </section>
+    <section class="work">
+      <div class="heading"><h2>다운로드 작업</h2><button id="stop">전체 중단</button><select id="parallel" aria-label="동시 방송 수"><option value="1">한 방송씩</option><option value="2">두 방송 동시</option></select></div>
+      <div class="speedBar">
+        <span id="speed" title="최근 약 20초간 각 회차 파일에 새로 기록된 용량 기준">저장 대기</span>
+        <button id="speedPreset" title="다음 회차부터 동시 조각 수를 변경합니다">16개로 가속</button>
+      </div>
+      <div id="jobs" class="scroll"></div>
+    </section>
+  </div>
+</main>
+<dialog id="help">
+  <h2>Opera 연결과 다운로드 설정</h2>
+  <ol>
+    <li>SBS 연동 확장 0.2.2가 있으면 그대로 사용하세요. 처음 설치할 때는 Opera 확장 관리에서 개발자 모드를 켜고 확장 폴더를 불러오세요.</li>
+    <li>Opera 연결을 누르고 SBS 프로그램의 다시보기 탭을 선택하세요. 앱에서 현재 탭 회차 불러오기를 눌러야 목록이 바뀝니다.</li>
+    <li>영상을 받는 동안 SBS 탭을 열어 두세요. 앱은 Opera에서 주소를 확인하고 PC의 일반 연결로 무료 전체 영상을 받습니다.</li>
+    <li>제목을 누르면 체크가 바뀝니다. 회차 옆 ‘기준’을 누른 뒤 ‘기준까지 선택’을 누르면 현재 보이는 목록에서 해당 회차까지 체크합니다.</li>
+  </ol>
+  <div class="line"><button id="extensionFolder">확장 폴더 열기</button><button id="extensions">Opera 확장 관리</button></div>
+  <hr><div class="line"><label for="parallelEpisodes">같은 방송</label><select id="parallelEpisodes"><option value="1">한 편씩</option><option value="2">두 편 동시</option></select></div>
+  <p>전체 최대 두 편입니다. 다른 방송도 대기 중이면 한 편씩 먼저 받습니다. 조각 수는 다음 전송부터 적용됩니다. 기본 8개로 시작하고, 회선에 여유가 있으면 16개도 시험해 보세요.</p>
+  <div class="line"><label for="concurrent">회차별 동시 조각</label><input id="concurrent" type="number" min="1" max="16" value="8"><button id="ffmpeg">FFmpeg 선택</button><button class="blue" id="closeHelp">닫기</button></div>
+</dialog>
+<dialog id="confirm"><h2>선택한 무료 회차 받기</h2><p id="summary"></p><p id="target"></p><p>제공되는 최고 화질을 1080p, 720p, 480p 순으로 확인합니다. 제공 중단된 회차는 건너뜁니다. 전송 오류가 나면 저장 기록이 있는 지점부터 한 번 더 시도합니다.</p>
+<div class="line"><button id="back">취소</button><button id="accept" class="blue">시작</button></div></dialog>
+</body></html>

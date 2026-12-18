@@ -1,35 +1,28 @@
-# 설정·로그인 상태 안내
+# 로컬 설정과 데이터 흐름
 
-## 현재 소스가 읽는 설정
+같은 Windows 사용자로 실행한 다운로더와 업로더가 다음 기록을 공유합니다. Git으로 다른 PC를 준비하면 빈 작업 내역으로 시작합니다.
 
-두 앱은 Electron `app.getPath('userData')` 아래의 `settings.json`을 읽습니다. `app.setName()`은 SBS에서 `SBS 무료 회차 다운로더`, MBC에서 `MBC 회차 다운로더`입니다. Windows의 실제 위치는 설치·실행 방식에 따라 Electron에서 확인해야 하며 보통 사용자 프로필의 AppData/Roaming 아래입니다.
+| 앱 | 파일 | 용도 |
+|---|---|---|
+| SBS 다운로더 | `%APPDATA%\SBS 무료 회차 다운로더\annual-v1.json` | 기본 폴더, 방송별 설정, 작업과 완료 내역 |
+| MBC 다운로더 | `%APPDATA%\MBC 회차 다운로더\official-v2.json` | 폴더, 화질, 공식 전송과 완료 내역 |
+| SBS 업로더 | `%APPDATA%\SBS 연도별 업로더\drafts.json` | 제목·소개·게시판 초안 |
+| MBC 업로더 | `%APPDATA%\MBC 연도별 업로더\drafts.json` | 제목·소개·게시판 초안 |
+| 각 업로더 | `%LOCALAPPDATA%\SBS Year Uploader` 또는 `%LOCALAPPDATA%\MBC Year Uploader` | 메타데이터 캐시와 `registrations\<키>\record.json` 게시 장부 |
+| H-DISK | `D:\H-DISK Folder Uploader\accounts\<Windows 사용자>\uploader.ini` | 외부 프로그램의 계정과 FTP 설정 |
+| File7 | `%LOCALAPPDATA%\H-DISK Folder Uploader\queue` | 외부 백업 작업자가 읽는 대기열 |
 
-| 키 | 의미 |
-| --- | --- |
-| `folder` | 기본 저장 폴더 |
-| `programFolders` | 프로그램 ID별 저장 폴더 |
-| `concurrent` | 회차별 조각 수; SBS 1~8, 최초 새 방식 적용 시 8로 복원 |
-| `parallelPrograms` | 동시 방송 수; SBS는 1~2 |
-| `completed` | 회차 ID → 완료 파일 경로. 파일 존재 여부와 함께 중복을 판단 |
-| `names` | 파일명 충돌 구분용 이름 → 회차 ID |
-| `opera` | 사용자가 선택한 Opera 실행 파일 경로, 있는 경우 |
-| `ffmpeg` | 사용자가 선택한 FFmpeg 실행 파일 경로, 있는 경우 |
-| `fragmentWindowVersion` | SBS 병렬 조각 관리 설정 마이그레이션 표시 |
+## 저장 위치와 디스크
 
-앱 실행 중 큐·AbortController·작업별 localhost 포트는 메모리 상태입니다. 새 버전 폴더에 소스만 복사한다고 진행 중 작업의 메모리 상태가 이식되지는 않습니다.
+- 운영 예시는 `D:\Downloads\SBS`와 `D:\Downloads\MBC`입니다. 새 PC에서는 앱의 **기본 폴더**로 선택하세요. 아래에 방송명과 연도가 붙습니다. **방송 전용 폴더**는 바로 아래에 연도가 붙습니다.
+- MBC는 먼저 Opera가 받고 완료 파일을 검사한 뒤 대상 폴더에 확정합니다. Opera 저장 위치가 C라면 D를 지정해도 전송 중 C에 여유 공간이 필요할 수 있습니다. 기존 대기 작업의 경로와 새로 선택한 폴더를 구분하세요.
+- 테스트 시 운영 프로필의 JSON을 덮어쓰거나 게시 장부를 비우지 마세요. `examples/local-settings`와 기존 `settings.json`은 이전판 참고 자료입니다. 새 상태 파일로 복사하지 마세요.
 
-## 공개한 실제 설정
+## 다운로드에서 게시까지
 
-`examples/local-settings/SBS.settings.json`은 소유자가 공개를 허용한 작업 PC의 파일을 원문 그대로 복사했습니다. 폴더 경로·완료 파일·이름표를 가리지 않았습니다. 키 구성이 과거 버전의 형태일 수 있으며 실제 다운로드 서버의 현재 설정으로 단정하면 안 됩니다.
+1. 대기 중인 같은 연도 작업을 보류하면 `status=중단`, `yearHeld=true`로 기록합니다. 현재 전송은 계속됩니다. **보류분 재개**로 해당 항목을 돌려놓습니다. 전체 연도 재개는 따로 보류한 연도도 포함합니다.
+2. 업로더의 `library.py`가 방송과 연도별로 완료 기록을 묶습니다. 건너뛴 항목은 첨부에서 빼고, 진행·보류 또는 파일 누락이 있으면 게시를 막습니다. 작업에 넣지 않은 회차는 집계에 없으므로 연도 전체가 준비됐는지 사용자가 확인합니다.
+3. 게시 확인 후 File7에 백업을 요청합니다. 파일별 백업 승인이 나면 해당 원본부터 영구 삭제됩니다. 게시 여부가 불명확하면 **결과 조회**, 백업 접수 실패 시 **백업 재시도**를 사용합니다.
+4. 다운로더는 `state=done`이며 `postId`와 `archiveId`가 있는 장부의 `episodeIds`를 읽어 이미 게시된 회차를 제외합니다. 다른 PC나 다른 업로더의 등록 이력은 자동으로 합쳐지지 않습니다.
 
-현재 작업 PC에는 MBC `settings.json`이 없어서 MBC는 기본값 예제를 제공했습니다. 존재하지 않는 로그인·설정을 실제 값처럼 만들어 넣지 않았습니다. 예제 파일을 동료 PC의 실제 설정에 자동으로 덮어쓰는 스크립트는 없습니다.
-
-## Opera 확장·계정
-
-- SBS 확장은 `chrome.storage.local`의 `sbsBridge`에 localhost 포트와 연결 키를 저장합니다.
-- MBC 확장은 `mbcBridge`에 연결 정보와 마지막 페이지/탭 정보를, session storage의 `mbcHelperTabs`에 보조 탭 정보를 저장합니다.
-- 연결 키는 각 앱 실행 시 무작위 생성됩니다. 공개 소스의 하드코딩 계정 키가 아닙니다.
-- 방송사 계정 쿠키와 Proton 계정·연결은 Opera 프로필이 관리합니다. 이 앱 소스에는 방송사 계정 비밀번호를 받거나 별도 저장하는 설정 항목이 없습니다.
-- 기존 Opera 브라우저 프로필 전체, 비공개 H-DISK 프로젝트의 접속 정보, 원격 서버의 실시간 상태는 이 두 프로그램 소스 폴더에 없으며 이번 저장소로 복제한 자료가 아닙니다.
-
-동료는 자신의 Opera에서 방송사 로그인을 진행하고 자신의 실행 중 앱과 확장을 연결하면 됩니다. 소스에 계정 키를 추가해야 정상 작동하는 구조로 오해하지 마세요.
+영상, 개인 설정, 인증 정보, 브라우저 프로필, 상태 파일과 외부 클라이언트는 공유 대상에서 제외합니다. 초기판 설정을 설명한 [이전 문서](https://github.com/seesea1213/broadcast-vod-downloader/blob/3e930186e8d7f0dcc2cee5ecc1b9a3be9b153308/docs/SETTINGS_KO.md)는 마이그레이션 참고용입니다.

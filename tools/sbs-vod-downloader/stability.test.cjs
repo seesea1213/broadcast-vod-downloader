@@ -29,3 +29,17 @@ test('aborting one download process keeps a second process alive and preserves i
  const completed=runProcess(process.execPath,['-e','setTimeout(()=>console.log("정상 — 완료"),1000)'],b,new AbortController().signal);
  await assert.rejects(stopped,/사용자 중단/);await completed;assert.equal(b.detail,'정상 — 완료');
 });
+test('committed rate is per transfer, expires on stalls and excludes previously saved bytes',()=>{
+ const {recordCommit,savedRate}=require('./process-runner.cjs');
+ const a={},b={};recordCommit(a,0,0);recordCommit(b,0,0);
+ assert.equal(savedRate(a,500),null);recordCommit(a,2000,2000);recordCommit(b,3000,2000);
+ assert.equal(savedRate(a,2000)+savedRate(b,2000),2500);
+ assert.equal(savedRate(a,23000),0);
+ recordCommit(a,0,24000);recordCommit(a,4000,26000);assert.equal(savedRate(a,26000),2000);
+ assert.equal(JSON.stringify(a),'{}');
+});
+test('the transfer meter consumes plugin counters without replacing progress or errors',async()=>{
+ const {savedRate}=require('./process-runner.cjs'),job={};let gotRate=false;
+ await runProcess(process.execPath,['-e',`console.log('progress');console.log('[SBS_COMMIT] 0');setTimeout(()=>console.log('[SBS_COMMIT] 12345'),1100)`],job,new AbortController().signal,()=>{if(savedRate(job)>0)gotRate=true;});
+ assert.ok(gotRate);assert.equal(job.detail,'progress');assert.equal(savedRate(job),null);
+});

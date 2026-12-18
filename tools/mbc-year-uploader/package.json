@@ -1,0 +1,7 @@
+{
+  "name": "mbc-year-uploader",
+  "productName": "MBC 연도별 업로더",
+  "main": "main.cjs",
+  "version": "0.1.1",
+  "private": true
+}

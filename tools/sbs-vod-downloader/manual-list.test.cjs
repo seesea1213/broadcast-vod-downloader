@@ -4,7 +4,7 @@ test('browser navigation never reloads or replaces the catalogue; only the list 
  class BrowserWindow{constructor(){this.webContents={send(){},isDestroyed:()=>false};}setMenu(){}isDestroyed(){return false;}on(name,fn){windowEvents.set(name,fn);}loadFile(){}}
  class Bridge{constructor(onPage=()=>{}){this.onPage=onPage;bridge=this;}async start(){}get connected(){return true;}async requestPage(){return {url:selected};}close(){}}
  const app={setName(){},requestSingleInstanceLock:()=>true,on(){},whenReady:()=>Promise.resolve(),getPath:()=>'/fixture',quit(){}};
- const mockFS={...fs,readFileSync(){throw Error('no settings');},writeFileSync(){}};
+ const mockFS={...fs,existsSync(){return false;},readFileSync(){throw Error('no settings');},writeFileSync(){},renameSync(){}};
  const realRequire=require;
  const fakeRequire=name=>{
   if(name==='electron')return {app,BrowserWindow,ipcMain:{handle:(key,fn)=>handlers.set(key,fn)}};

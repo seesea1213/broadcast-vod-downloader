@@ -31,7 +31,7 @@ async function discover(input, getJSON) {
     const match = u.pathname.match(/\/(?:watch\/|main\/\d+\/)(\d+)/);
     if (match) slug = (await getJSON(`${API}/sbs_vodall/${match[1]}?platform=pc&protocol=hls&rscuse=02&ssl=Y`)).vod?.info?.program?.programcd;
   }
-  if (!slug) throw Error('SBS 사이트에서 특정 프로그램을 연 뒤 「현재 프로그램 전체 회차」를 눌러주세요.');
+  if (!slug) throw Error('SBS 사이트에서 특정 프로그램을 연 뒤 「회차 불러오기」를 눌러주세요.');
   const menu = await getJSON(`${STATIC}/program-api/1.0/menu/${encodeURIComponent(slug)}?platform=pc`);
   if (!menu.program?.fullprogramid) throw Error('프로그램 정보를 찾지 못했습니다. 프로그램 메인 또는 다시보기 주소를 열어주세요.');
   return { id: menu.program.fullprogramid, slug, title: decodeEntities(menu.program.title || slug) };
@@ -55,12 +55,23 @@ async function listAll(program, getJSON, onPage = () => {}, signal) {
   }
   return rows.filter(x => x.free);
 }
+class EpisodeUnavailable extends Error {}
+// Older releases saved only the Korean error message. Never classify an
+// access or temporary service failure as a withdrawn episode.
+function stoppedDetail(detail){
+  return typeof detail==='string'&&/^제공 중단:\s*\S/.test(detail)&&
+    !/로그인|이용권|지역|국가|해외|회원|유료|결제|구매|인증|권한|미리보기|일시적|점검|잠시 후|네트워크|403|401|timeout|forbidden/i.test(detail);
+}
 function resolveVideo(data) {
   const vod = data?.vod, info = vod?.info || {}, source = vod?.source || {};
   if (!vod) throw Error('SBS 영상 정보를 받지 못했습니다.');
   if (info.overseas_yn === 'N') throw Error('지역 제한: ' + (info.overseas_text || '현재 접속 국가에서는 제공되지 않습니다.'));
-  if (info.service_yn === 'N') throw Error('제공 중단: ' + (info.service_text || '현재 서비스되지 않는 회차입니다.'));
   if (info.required_login === 'Y' || vod.login_info?.required_login === 'Y') throw Error('이 회차는 로그인이 필요합니다.');
+  if (info.service_yn === 'N') {
+    const detail='제공 중단: '+(info.service_text || '현재 서비스되지 않는 회차입니다.');
+    if(info.required_payment==='Y'||!stoppedDetail(detail))throw Error('서비스 확인 필요 · '+detail);
+    throw new EpisodeUnavailable(detail);
+  }
   if (info.preview_yn === 'Y' || /3MIN|PREVIEW/.test(info.type || '') || Number(source.duration) > 0) throw Error('전체 영상 대신 미리보기만 제공되어 다운로드하지 않았습니다.');
   const candidates = [source.mediasource, ...(source.mediasourcelist || [])].filter(x => x?.mediaurl && x.required_payment !== 'Y' && x.required_login !== 'Y');
   const rank = x => ({'07':3,'05':2,'02':1}[x.mediarscuse] || parseInt(x.quality || '0')/1000);
@@ -80,7 +91,7 @@ async function freshVideo(id, getJSON) {
       if(parseInt(video.quality || '0')<expected) {errors.push('요청한 화질의 전체 영상이 제공되지 않았습니다.');continue;}
       return video;
     } catch(e) {
-      if (/^지역 제한:|^제공 중단:/.test(e.message)) throw e;
+      if (e instanceof EpisodeUnavailable||/^지역 제한:|^서비스 확인 필요/.test(e.message)) throw e;
       if (!/로그인|이용권|미리보기|무료 전체 영상|완전한 영상 주소/.test(e.message)) throw e;
       errors.push(e.message);
     }
@@ -88,12 +99,12 @@ async function freshVideo(id, getJSON) {
   throw Error([...new Set(errors)].join(' / ') || '다운로드 가능한 무료 전체 영상 주소가 없습니다.');
 }
 function downloadArgs(url, file, ffmpeg, concurrent=8) {
-  const count=Math.min(8,Math.max(1,Math.floor(Number(concurrent)||8)));
+  const count=Math.min(16,Math.max(1,Math.floor(Number(concurrent)||8)));
   return ['--ignore-config', '--proxy=', '--no-playlist', '--downloader', 'm3u8:native', '-N',String(count),
     '--no-plugin-dirs','--plugin-dirs',path.join(__dirname,'plugins'),'--use-postprocessor','SBSBoundedFragments:when=before_dl',
-    '--socket-timeout','20','--fragment-retries','10','--retry-sleep','fragment:exp=1:5',
+    '--buffer-size','64K','--socket-timeout','20','--fragment-retries','10','--retry-sleep','fragment:exp=1:5',
     '--abort-on-unavailable-fragments','--no-keep-fragments', '--retries', '3', '--continue', '--newline', '--no-colors', '--progress-delta', '1',
     '--progress-template', 'download:PROGRESS %(progress._percent_str)s | %(progress._speed_str)s | 남음 %(progress._eta_str)s',
     '--ffmpeg-location', path.dirname(ffmpeg), '--remux-video', 'mp4', '--output', file, url];
 }
-module.exports = { cleanName, episodeFileName, episode, programSlug, discover, listAll, resolveVideo, freshVideo, downloadArgs };
+module.exports = { EpisodeUnavailable, stoppedDetail, cleanName, episodeFileName, episode, programSlug, discover, listAll, resolveVideo, freshVideo, downloadArgs };

@@ -16,9 +16,11 @@ function parseProgram(html){
  return {id,title:cleanName(title.replace(/\s*[|｜]\s*(?:MBC|iMBC).*$/i,''))};
 }
 function episode(raw){
- const number=String(raw.ContentNumber||'').replace(/^0+(?=\d)/,'');let title=decodeEntities(String(raw.ContentTitle||'').replace(/<[^>]*>/g,'')).trim()||decodeEntities(raw.ProgramTitle)||'MBC 방송';
- if(number&&!new RegExp('^\\[?'+number+'\\s*회(?:\\]|\\s|$)').test(title))title=number+'회 '+title;
+ const number=String(raw.ContentNumber||'').trim().replace(/^0+(?=\d)/,'');let title=decodeEntities(String(raw.ContentTitle||'').replace(/<[^>]*>/g,'')).trim()||decodeEntities(raw.ProgramTitle)||'MBC 방송';
+ if(number&&/^\d+(?:-\d+)?$/.test(number)&&!new RegExp('^\\[?'+number+'\\s*회(?:\\]|\\s|$)').test(title))title=number+'회 '+title;
+ if(number&&!/^\d+(?:-\d+)?$/.test(number)&&!title.includes(number))title=number+' '+title;
  return {id:String(raw.ContentId),title,number,date:dateString(raw.BroadDate),programTitle:decodeEntities(raw.ProgramTitle||''),parentCode:String(raw.ProgramId),itemId:String(raw.VodItemId||''),
+   downId:String(raw.DownItemId||'').trim(),duration:String(raw.Duration||''),preview:raw.IsPreview==='Y',
    free:raw.IsFree===1||raw.IsFree==='1'||raw.IsPriceFree==='Y',url:'https://playvod.imbc.com/Templete/VodView?bid='+raw.ContentId};
 }
 async function discover(input,getJSON,getText){
@@ -37,7 +39,9 @@ async function listAll(program,getJSON,onPage=()=>{},signal){
  const rows=[],seen=new Set();
  for(let page=1;;page++){
   signal?.throwIfAborted();const data=await getJSON(`https://playvod.imbc.com/api/ContentList_Templete?programId=${encodeURIComponent(program.id)}&orderBy=d&selectYear=0&curPage=${page}&pageSize=50`,signal);
-  if(!Array.isArray(data.ContList))throw Error('MBC 회차 목록 형식이 변경됐습니다.');if(!data.ContList.length)break;
+  if(!Array.isArray(data.ContList))throw Error('MBC 회차 목록 형식이 변경됐습니다.');
+  if(!data.ContList.length){if(rows.length<Number(data.TotalCount))throw Error('전체 회차를 받지 못했습니다. 목록을 다시 조회하세요.');break;}
+  if(data.ContList.some(r=>typeof r.ContentId==='number'&&!Number.isSafeInteger(r.ContentId)))throw Error('회차 ID가 정확하지 않습니다.');
   let added=0;for(const r of data.ContList){if(!r.ContentId||seen.has(String(r.ContentId)))continue;seen.add(String(r.ContentId));rows.push(episode(r));added++;}
   if(!added)throw Error('MBC가 같은 회차 목록을 반복 반환했습니다.');onPage([...rows],Number(data.TotalCount)||rows.length);
   if(Number(data.TotalCount)>0&&seen.size>=Number(data.TotalCount))break;

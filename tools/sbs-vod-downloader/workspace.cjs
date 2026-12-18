@@ -1,4 +1,17 @@
 const fs=require('node:fs/promises'),path=require('node:path');
+// Inspect only the small atomic sidecar and file metadata, never scan a video.
+async function checkpointIndex(workspace){
+ const state=workspace.working+'.ytdl',partial=workspace.working+'.part';
+ try{
+  const st=await fs.lstat(state);
+  if(!st.isFile()||st.size>1024*1024)return 0;
+  const progress=JSON.parse(await fs.readFile(state,'utf8')).downloader;
+  const index=progress?.current_fragment?.index,bytes=progress?.sbs_committed_bytes;
+  if(!Number.isSafeInteger(index)||index<=0||!Number.isSafeInteger(bytes)||bytes<=0)return 0;
+  const data=await fs.lstat(partial);
+  return data.isFile()&&data.size>=bytes?index:0;
+ }catch(e){if(e.code==='ENOENT'||e instanceof SyntaxError)return 0;throw e;}
+}
 function paths(folder,id){
  if(!/^\d+$/.test(String(id)))throw Error('잘못된 회차 ID');
  const parent=path.resolve(folder,'.sbs-work'),directory=path.resolve(parent,String(id));
@@ -40,4 +53,4 @@ async function ensureMP4(file,ffmpeg,job,signal,run){
  if(!await isMP4(converted))throw Error('MP4 컨테이너 생성 실패');
  await fs.rename(converted,file);
 }
-module.exports={prepareWorkspace,cleanupWorkspace,paths,ensureMP4};
+module.exports={prepareWorkspace,cleanupWorkspace,paths,ensureMP4,checkpointIndex};

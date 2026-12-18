@@ -1,5 +1,5 @@
 (async()=>{
-  if(location.hostname==='127.0.0.1'&&location.pathname==='/mbc-connect'){
+  if(location.hostname==='127.0.0.1'&&['/mbc-connect','/mbc-official-connect'].includes(location.pathname)){
     const p=new URLSearchParams(location.hash.slice(1));
     const result=await chrome.runtime.sendMessage({type:'pair',key:p.get('key'),target:p.get('target')});
     const status=document.getElementById('mbc-connect-status');
@@ -8,5 +8,17 @@
     return;
   }
   if(!/(^|\.)imbc\.com$/.test(location.hostname))return;
-  async function tick(){try{await chrome.runtime.sendMessage({type:'tick'});}catch{}setTimeout(tick,600);}tick();
+  function currentPage(){
+    const u=new URL(location.href);
+    if(u.hostname==='playvod.imbc.com'&&/^\/templete\/vod(view|list)\/?$/i.test(u.pathname)&&!u.searchParams.has('bid')){
+      const key=/vodview/i.test(u.pathname)?'broadcastId':'programId';
+      const pattern=new RegExp('\\bvar\\s+'+key+'\\s*=\\s*["\'](\\d{10,24})["\']');
+      for(const script of document.scripts){
+        const id=script.textContent.match(pattern)?.[1];
+        if(id){u.searchParams.set('bid',id);break;}
+      }
+    }
+    return u.href;
+  }
+  async function tick(){try{await chrome.runtime.sendMessage({type:'tick',page:currentPage()});}catch{}setTimeout(tick,900);}tick();
 })();

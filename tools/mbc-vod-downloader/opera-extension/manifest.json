@@ -1,12 +1,13 @@
 {
   "manifest_version": 3,
   "name": "MBC 다운로더 Opera 연동",
-  "version": "0.1.5",
-  "description": "MBC 공식 회차·본편 정보와 영상을 Opera의 연결 경로로 받아 이 PC의 MBC 다운로더에 전달합니다.",
+  "version": "0.2.1",
+  "description": "MBC 공식 다운로드 창에서 앱에서 선택한 화질로 받아 해당 회차 파일의 저장 상태를 확인합니다.",
   "permissions": [
     "storage",
     "scripting",
-    "tabs"
+    "tabs",
+    "downloads"
   ],
   "host_permissions": [
     "https://*.imbc.com/*",

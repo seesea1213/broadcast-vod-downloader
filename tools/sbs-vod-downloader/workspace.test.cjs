@@ -25,3 +25,15 @@ test('an interrupted pre-remux HLS file is converted before it can be named as a
   assert.equal(calls,1);await ensureMP4(file,'ffmpeg',{},new AbortController().signal,()=>{throw Error('second conversion');});
  }finally{await fs.unlink(file).catch(()=>{});await fs.rmdir(folder);}
 });
+test('a retry retains committed fragments only when the partial covers the checkpoint',async()=>{
+ const {checkpointIndex}=require('./workspace.cjs');
+ const folder=await fs.mkdtemp(path.join(os.tmpdir(),'sbs-retry-'));
+ try{
+  const w=await prepareWorkspace(folder,'53');
+  assert.equal(await checkpointIndex(w),0);
+  await fs.writeFile(w.working+'.ytdl',JSON.stringify({downloader:{current_fragment:{index:9},sbs_committed_bytes:8}}));
+  await fs.writeFile(w.working+'.part','short');assert.equal(await checkpointIndex(w),0);
+  await fs.writeFile(w.working+'.part','12345678-tail');assert.equal(await checkpointIndex(w),9);
+  await fs.writeFile(w.working+'.ytdl','{');assert.equal(await checkpointIndex(w),0);
+ }finally{await cleanupWorkspace(folder,'53');await fs.rmdir(folder);}
+});

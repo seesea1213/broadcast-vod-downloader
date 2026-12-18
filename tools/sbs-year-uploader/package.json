@@ -1,0 +1,7 @@
+{
+  "name": "sbs-year-uploader",
+  "productName": "SBS 연도별 업로더",
+  "main": "main.cjs",
+  "version": "0.1.1",
+  "private": true
+}

@@ -49,4 +49,11 @@ with zipfile.ZipFile(archive) as source:
             raise SystemExit('Runtime member checksum mismatch: ' + name)
         temporary.replace(output)
 print('Installed exact runtime files in', destination)
-print('MBC portable builds copy these tools from the SBS bin directory.')
+# The MBC developer launch looks for FFmpeg inside its own app folder.
+mbc = root / 'tools' / 'mbc-vod-downloader' / 'bin'
+mbc.mkdir(parents=True, exist_ok=True)
+if not (mbc / 'ffmpeg.exe').is_file() or digest(mbc / 'ffmpeg.exe') != manifest['files']['ffmpeg.exe']['sha256']:
+    temporary = mbc / 'ffmpeg.exe.installing'
+    shutil.copyfile(destination / 'ffmpeg.exe', temporary)
+    temporary.replace(mbc / 'ffmpeg.exe')
+print('Installed MBC development FFmpeg in', mbc)

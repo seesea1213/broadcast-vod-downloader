@@ -14,7 +14,7 @@ class OperaBridge {
   get connected() {return Date.now()-this.lastSeen<10000;}
   async route(req,res) {
     const route=new URL(req.url,'http://127.0.0.1').pathname;
-    if(route==='/mbc-connect' && req.method==='GET') {
+    if(['/mbc-connect','/mbc-official-connect'].includes(route) && req.method==='GET') {
       res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'});
       res.end('<!doctype html><html lang="ko"><meta charset="utf-8"><title>MBC 다운로더 Opera 연결</title><body style="font-family:Malgun Gothic;padding:40px"><h2>MBC 다운로더에 연결하는 중입니다.</h2><p id="mbc-connect-status">처음이라면 Opera의 확장 기능 페이지(opera://extensions)에서 개발자 모드를 켜고, ZIP의 opera-extension 폴더를 「압축 해제된 확장 기능 로드」로 추가해주세요. 설치 후 프로그램에서 Opera 열기를 다시 누르면 연결됩니다.</p></body></html>');return;
     }
@@ -30,11 +30,17 @@ class OperaBridge {
       const data=await body();
       if(!mbcPage(data.page)){res.end(JSON.stringify({task:null}));return;}
       this.lastSeen=Date.now();this.page=data.page;this.mediaRelay=data.mediaRelay===true;this.extensionVersion=/^\d+\.\d+\.\d+$/.test(data.extensionVersion||'')?data.extensionVersion:'';this.onPage(data.page);
+      this.qualitySelection=data.qualitySelection===true&&data.official===true;
       const limit=data.limit===0?0:Math.min(16,Math.max(1,Number(data.limit)||1));
-      const entries=[...this.pending.values()].filter(x=>!x.dispatched).sort((a,b)=>(a.format==='binary')-(b.format==='binary')).slice(0,limit);
+      const entries=[...this.pending.values()].filter(x=>!x.dispatched&&(this.qualitySelection||!x.headers?.qualityMode||x.headers.qualityMode==='auto')).sort((a,b)=>(a.format==='binary')-(b.format==='binary')).slice(0,limit);
       for(const entry of entries)entry.dispatched=true;
+      this.official=data.official===true;
       const tasks=entries.map(e=>({id:e.id,url:e.url,format:e.format,headers:e.headers}));
       res.end(JSON.stringify({task:tasks[0]||null,tasks}));return;
+    }
+    if(route==='/confirm-job' && req.method==='POST'){
+      const {id}=await body(),entry=this.pending.get(id);
+      res.end(JSON.stringify({ok:entry?.format==='official'&&entry.dispatched&&entry.headers.action==='begin'}));return;
     }
     if(route==='/result' && req.method==='POST') {
       this.lastSeen=Date.now();
@@ -45,6 +51,12 @@ class OperaBridge {
     res.writeHead(404);res.end('{}');
   }
   requestJSON(url,signal) {return this.request(url,'json',signal);}
+  officialTask(job,action,signal) {
+    if(!this.official)throw Error('Opera 연동 확장 0.2.0을 연결하세요.');
+    const qualityMode=action==='begin'?(job.qualityMode??'auto'):'auto';
+    if(qualityMode!=='auto'&&!this.qualitySelection)throw Error('화질을 선택하려면 MBC Opera 확장 0.2.1을 연결하세요.');
+    return this.request(job.url,'official',signal,{action,qualityMode,content:job.id,item:job.downId,since:job.since,downloadId:job.downloadId});
+  }
   requestText(url,signal) {return this.request(url,'text',signal);}
   requestMedia(url,headers={},signal) {
     if(!this.mediaRelay)return Promise.reject(Error('MBC 연동 확장을 v0.1.1 이상으로 업데이트하고 Opera 확장 새로고침 및 MBC 페이지 새로고침을 해주세요.'));

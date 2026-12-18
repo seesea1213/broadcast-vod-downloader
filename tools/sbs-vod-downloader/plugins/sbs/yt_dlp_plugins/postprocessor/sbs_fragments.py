@@ -20,7 +20,17 @@ __all__ = ['SBSBoundedFragmentsPP']
 
 class _WindowedExecutor(concurrent.futures.ThreadPoolExecutor):
     def map(self, fn, *iterables, timeout=None, chunksize=1, buffersize=None):
-        window = min(8, self._max_workers)
+        # Let idle workers fetch a few more segments while an earlier one
+        # is slow. Worker count still limits the number of HTTP requests.
+        workers = min(16, self._max_workers)
+        mode = os.environ.get('SBS_PREFETCH')
+        window = workers
+        if workers > 1 and mode == '2':
+            # Keep up to four batches in flight, capped even on a slow disk.
+            # The pool still limits actual HTTP requests to the selected -N.
+            window = min(32, workers * 4)
+        elif workers > 1 and mode == '1':
+            window += min(workers, 8)  # 0.4.1 comparison fixture
         if buffersize is not None:
             if buffersize < 1:
                 raise ValueError('buffersize must be positive')
@@ -120,7 +130,14 @@ class SBSBoundedFragmentsPP(PostProcessor):
             original_prepare = cls._prepare_frag_download
             original_download = cls._download_fragment
             original_append = cls._append_fragment
-            cls._prepare_frag_download = lambda self, ctx: _recover_tail(self, ctx, original_prepare)
+            def prepare(self, ctx):
+                result = _recover_tail(self, ctx, original_prepare)
+                ctx['_sbs_bytes'] = 0
+                ctx['_sbs_last_report'] = time.monotonic()
+                self.to_screen('[SBS_COMMIT] 0')
+                return result
+
+            cls._prepare_frag_download = prepare
             def download(self, ctx, *args, **kwargs):
                 # ctx.copy() can inherit a previous consumer filename. Never
                 # treat that stale name as the result of a failed new request.
@@ -138,7 +155,14 @@ class SBSBoundedFragmentsPP(PostProcessor):
                 if not stream.closed:
                     ctx['_sbs_expected_bytes'] = stream.tell() + len(content)
                 try:
-                    return original_append(self, ctx, content)
+                    result = original_append(self, ctx, content)
+                    if not stream.closed and stream.tell() == ctx.get('_sbs_expected_bytes'):
+                        ctx['_sbs_bytes'] += len(content)
+                        now = time.monotonic()
+                        if now - ctx['_sbs_last_report'] >= 1:
+                            self.to_screen('[SBS_COMMIT] %d' % ctx['_sbs_bytes'])
+                            ctx['_sbs_last_report'] = now
+                    return result
                 finally:
                     ctx.pop('_sbs_committing_index', None)
                     ctx.pop('_sbs_expected_bytes', None)
@@ -146,5 +170,5 @@ class SBSBoundedFragmentsPP(PostProcessor):
             cls._append_fragment = append
             cls._write_ytdl_file = _write_checkpoint
             cls._sbs_bounded = True
-        self.to_screen('Ordered fragment window enabled (up to 8); atomic resume checkpoints')
+        self.to_screen('Bounded ordered fragments with atomic resume checkpoints')
         return [], info
