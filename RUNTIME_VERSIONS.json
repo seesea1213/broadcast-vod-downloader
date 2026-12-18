@@ -1,0 +1,37 @@
+{
+  "electron": "45.4.1",
+  "nodeTested": "24.22.3",
+  "ytDlp": "2026.12.12",
+  "ffmpeg": "9.1-essentials_build-www.gyan.dev",
+  "runtimeAsset": {
+    "url": "https://github.com/seesea1213/broadcast-vod-downloader/releases/download/runtime-2026-12-17/BroadcastVOD_RuntimeTools_2026-12-17.zip",
+    "sha256": "34916c07465b7dba19a4ca3013455a5e70e887fbdebee9f8f26ee3a0d9d4d9c5",
+    "bytes": 64256379
+  },
+  "files": {
+    "FFmpeg-LICENSE.txt": {
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+      "bytes": 35147
+    },
+    "ffmpeg.exe": {
+      "sha256": "ed8f66cb877087a96f5bbb40a2944f0e764f2ad8870d5cb647360d912e62bc07",
+      "bytes": 110590976
+    },
+    "versions.txt": {
+      "sha256": "ea7afa9a5fb3ded3494614a384ea1f7c6516b01e3184a735c9bdd6ce316e0250",
+      "bytes": 1566
+    },
+    "yt-dlp-LICENSE.txt": {
+      "sha256": "7e12e5df4bae12cb21581ba157ced20e1986a0508dd10d0e8a4ab9a4cf94e85c",
+      "bytes": 1211
+    },
+    "yt-dlp-THIRD_PARTY_LICENSES.txt": {
+      "sha256": "2f166f1cb628062ddffbad57d92bf0fd9bfb9c16a9bb642cbbbd7223435e646a",
+      "bytes": 1340
+    },
+    "yt-dlp.exe": {
+      "sha256": "4ecf269cf8d492df9a1e5c8b52658a2b531bb18cb7739045229707fa3d8c76b6",
+      "bytes": 23676803
+    }
+  }
+}

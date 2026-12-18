@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "SBS 다운로더 Opera 연동",
+  "version": "0.2.2",
+  "description": "Opera에서 SBS 공식 회차·영상 주소를 확인해 이 PC의 SBS 다운로더에 전달합니다.",
+  "permissions": [
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://*.sbs.co.kr/*",
+    "http://127.0.0.1/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.sbs.co.kr/*",
+        "http://127.0.0.1/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "MBC 다운로더 Opera 연동",
+  "version": "0.1.5",
+  "description": "MBC 공식 회차·본편 정보와 영상을 Opera의 연결 경로로 받아 이 PC의 MBC 다운로더에 전달합니다.",
+  "permissions": [
+    "storage",
+    "scripting",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://*.imbc.com/*",
+    "http://127.0.0.1/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://playvod.imbc.com/*",
+        "https://program.imbc.com/*",
+        "https://www.imbc.com/*",
+        "http://127.0.0.1/*",
+        "https://m.imbc.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

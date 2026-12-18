@@ -1,0 +1,23 @@
+{
+  "root": "C:\\daily\\H-DISK\\exports\\sbs-fragment-check-1797531960896",
+  "checks": [
+    {
+      "parallelDownload": "PASS",
+      "seconds": 24,
+      "peakRequests": 8,
+      "peakFragmentFiles": 7,
+      "mp4Container": "PASS"
+    },
+    {
+      "missingSegmentFails": "PASS",
+      "error": "ERROR: fragment 13 not found, unable to continue"
+    },
+    {
+      "resumeAfterFailure": "PASS",
+      "committedFragments": 12,
+      "uncommittedTailRecovery": "PASS",
+      "durationSeconds": 24,
+      "decodedFrameHashesMatch": "PASS"
+    }
+  ]
+}

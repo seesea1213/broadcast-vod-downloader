@@ -1,0 +1,16 @@
+{
+  "name": "broadcast-vod-downloader-source",
+  "version": "2026.12.17",
+  "private": true,
+  "license": "UNLICENSED",
+  "description": "방송사 바로보기 프로그램: SBS와 MBC Opera 연동 다운로더 개발 소스",
+  "engines": {"node": ">=22"},
+  "scripts": {
+    "test": "node scripts/test.cjs",
+    "test:sbs": "node scripts/test.cjs sbs",
+    "test:mbc": "node scripts/test.cjs mbc",
+    "setup:electron": "npm --prefix tools/desktop-transfer install",
+    "start:sbs": "node scripts/start.cjs sbs",
+    "start:mbc": "node scripts/start.cjs mbc"
+  }
+}

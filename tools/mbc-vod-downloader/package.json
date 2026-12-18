@@ -1,0 +1,9 @@
+{
+  "name": "mbc-opera-vod-downloader",
+  "version": "0.1.6",
+  "private": true,
+  "main": "main.cjs",
+  "scripts": {
+    "test": "node --test core.test.cjs bridge.test.cjs queue.test.cjs media-relay.test.cjs catalog.test.cjs browser-transport.test.cjs stability.test.cjs"
+  }
+}

@@ -1,0 +1,397 @@
+{
+  "exported": "2026-12-17",
+  "apps": {
+    "sbs": "0.3.3",
+    "sbsExtension": "0.2.2",
+    "mbc": "0.1.6",
+    "mbcExtension": "0.1.5"
+  },
+  "settings": {
+    "sbsLocalSnapshotIncluded": true,
+    "mbcLocalSnapshotPresent": false,
+    "note": "Local PC snapshot only; remote-server settings and Opera session storage are not present in the source folders.",
+    "sbsLocalSnapshotSha256": "1bb93f8b423920479f6bddb04aec1579f0cf78f5c686d985926fa0447f6d1e0d"
+  },
+  "files": [
+    {
+      "path": "tools/sbs-vod-downloader/bridge.cjs",
+      "sha256": "3dbad152634374d6305b1d9e63bcb5a81d0418cb8278723b63a10e2dc8b2ad83",
+      "bytes": 5762
+    },
+    {
+      "path": "tools/sbs-vod-downloader/bridge.test.cjs",
+      "sha256": "9e5862dc48f483637ae260d2a521c0ff1c77a4737a76e19b54aff73590c68787",
+      "bytes": 1130
+    },
+    {
+      "path": "tools/sbs-vod-downloader/browser-check.cjs",
+      "sha256": "bbb376431c9493c4ba44f8a4404cc11fafbfab8c34e89a37994a8b891d46d0cd",
+      "bytes": 2456
+    },
+    {
+      "path": "tools/sbs-vod-downloader/build-portable.py",
+      "sha256": "fd00f3b8538c389848ac1d8d4e15e9b122adcc356051ea712b8d41dde705e8fd",
+      "bytes": 2088
+    },
+    {
+      "path": "tools/sbs-vod-downloader/core.cjs",
+      "sha256": "98477bb77223c03d26f96370f7e1b6c14130f9b14438e228a84089b7617e3cdc",
+      "bytes": 7094
+    },
+    {
+      "path": "tools/sbs-vod-downloader/core.test.cjs",
+      "sha256": "8c214070aff8c540f51418b02946b7b220a0242a75fa96a6e8c923ccfa437b6b",
+      "bytes": 2508
+    },
+    {
+      "path": "tools/sbs-vod-downloader/date-stop.test.cjs",
+      "sha256": "4d126b6f8866d88c97853738d43322799e7db672e64bdb8bea5d32fa8f300218",
+      "bytes": 2395
+    },
+    {
+      "path": "tools/sbs-vod-downloader/download-smoke.cjs",
+      "sha256": "5e41fc4772c8d2e740e2c81457e24d59d8717a51f7e1adcdea87c1ed8815ac19",
+      "bytes": 119
+    },
+    {
+      "path": "tools/sbs-vod-downloader/fragment-smoke.cjs",
+      "sha256": "9d6cb76d7743294b58966fb69b377728dd00b445a275d259364095ce0635d7db",
+      "bytes": 5300
+    },
+    {
+      "path": "tools/sbs-vod-downloader/html-entities.json",
+      "sha256": "506e754041dac86b5e1d73be3f9b479b0cc38b71e916af0ca32d8a8d96defedc",
+      "bytes": 32976
+    },
+    {
+      "path": "tools/sbs-vod-downloader/html-text.cjs",
+      "sha256": "bba55e545ee1c44056550bcec494e4b9cdb1b471f7d01e0d134a69c7f59b0906",
+      "bytes": 586
+    },
+    {
+      "path": "tools/sbs-vod-downloader/index.html",
+      "sha256": "6fb23e4b429c3d418f16f285950e7df24a078efe05c34b09d822ba8052172d3c",
+      "bytes": 3939
+    },
+    {
+      "path": "tools/sbs-vod-downloader/main.cjs",
+      "sha256": "fb10d9af6d000ddeff7c43f0a927d26660b64b1ae4c087385a3f07d7627a820c",
+      "bytes": 14184
+    },
+    {
+      "path": "tools/sbs-vod-downloader/manual-list.test.cjs",
+      "sha256": "faeef74b45ee1b954edd27bb0ddd7a986b2b2f8f7076603d8fc41322ea6a9334",
+      "bytes": 2608
+    },
+    {
+      "path": "tools/sbs-vod-downloader/manual-page.test.cjs",
+      "sha256": "9481aee6d743fad5e9780530057aacba8d6beba2761be23d6b981af3fcc42e0b",
+      "bytes": 1311
+    },
+    {
+      "path": "tools/sbs-vod-downloader/package.json",
+      "sha256": "1b533caa4a27b5fbdc85f31a77830ef51987cff0813d6e2e2bb5bb2084aa616d",
+      "bytes": 339
+    },
+    {
+      "path": "tools/sbs-vod-downloader/preload.cjs",
+      "sha256": "b9fb15e21659c2ee982592fb722a2ef16f03bb567ca563a3a0a31b0779d12803",
+      "bytes": 509
+    },
+    {
+      "path": "tools/sbs-vod-downloader/process-runner.cjs",
+      "sha256": "454ff6d2f91b668c597af39ddd20f62a9b5fe3b61efd2239949756ffa532bd14",
+      "bytes": 2087
+    },
+    {
+      "path": "tools/sbs-vod-downloader/quality.test.cjs",
+      "sha256": "abbe4da9e402510e01347473235dd586e7373e9b03661b85cd0428f4829a41e0",
+      "bytes": 1346
+    },
+    {
+      "path": "tools/sbs-vod-downloader/queue.cjs",
+      "sha256": "760c335358aa4d51b4bee0880c78fa1a982cc83a918a8013d8bc06fef750c8bb",
+      "bytes": 1921
+    },
+    {
+      "path": "tools/sbs-vod-downloader/queue.test.cjs",
+      "sha256": "f2fdd7f311ce639a759bd65d5ba85aa797feec0e5c3c13b78a78d01bbf61ef0b",
+      "bytes": 1607
+    },
+    {
+      "path": "tools/sbs-vod-downloader/README_KO.md",
+      "sha256": "47d8dfc1a56cced4041bdead2bd45da41f83051c857c63f0ca2d61f5788bbad6",
+      "bytes": 5109
+    },
+    {
+      "path": "tools/sbs-vod-downloader/renderer.cjs",
+      "sha256": "f02816544f1303d3d04d11a2bdf179c505b1a7e5118f0f26f652b3cf5fa597c3",
+      "bytes": 6224
+    },
+    {
+      "path": "tools/sbs-vod-downloader/stability.test.cjs",
+      "sha256": "1c8aea2603eee9fa7d0239d39e2bf875c94c83019303fb9629ae45a6cb240d0b",
+      "bytes": 2955
+    },
+    {
+      "path": "tools/sbs-vod-downloader/state-updates.cjs",
+      "sha256": "b0fefe85942dfbcd2861228b262ea1ba7b6269e5492cf1fb99c64120a8bce02f",
+      "bytes": 601
+    },
+    {
+      "path": "tools/sbs-vod-downloader/style.css",
+      "sha256": "7c5c27ef3446d3a1d278f75fa4f10e53881cf5c2655f3958ad823085c656b43f",
+      "bytes": 2555
+    },
+    {
+      "path": "tools/sbs-vod-downloader/temp-files.cjs",
+      "sha256": "445d256ae4104dfc0c746adb630ed689acb14f4c53886b83244fadfb6ff51375",
+      "bytes": 608
+    },
+    {
+      "path": "tools/sbs-vod-downloader/temp-files.test.cjs",
+      "sha256": "0170c54f7ef5012ce82b48cd4d7fd67909dead02faf7697e99c1094b73ca8550",
+      "bytes": 1256
+    },
+    {
+      "path": "tools/sbs-vod-downloader/THIRD_PARTY.txt",
+      "sha256": "60ebaff709e7930c387efd990b682de92abe83cebf28486270617d49c1dfdd51",
+      "bytes": 1130
+    },
+    {
+      "path": "tools/sbs-vod-downloader/ui-stability-check.cjs",
+      "sha256": "d867160d2da7b765e3ed018692472d7985c9d1772c5db58f3c432f38671bec95",
+      "bytes": 2656
+    },
+    {
+      "path": "tools/sbs-vod-downloader/workspace.cjs",
+      "sha256": "3b66d0da2e3a25270830ae070c37b1a92a763c54c226579a063f493f12f00633",
+      "bytes": 3259
+    },
+    {
+      "path": "tools/sbs-vod-downloader/workspace.test.cjs",
+      "sha256": "2a9bbe47d17073deb3de3cf8147e5e652c518c203478cb45484e5069dabae982",
+      "bytes": 2382
+    },
+    {
+      "path": "tools/sbs-vod-downloader/bin/FFmpeg-LICENSE.txt",
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+      "bytes": 35147
+    },
+    {
+      "path": "tools/sbs-vod-downloader/bin/versions.txt",
+      "sha256": "ea7afa9a5fb3ded3494614a384ea1f7c6516b01e3184a735c9bdd6ce316e0250",
+      "bytes": 1566
+    },
+    {
+      "path": "tools/sbs-vod-downloader/bin/yt-dlp-LICENSE.txt",
+      "sha256": "7e12e5df4bae12cb21581ba157ced20e1986a0508dd10d0e8a4ab9a4cf94e85c",
+      "bytes": 1211
+    },
+    {
+      "path": "tools/sbs-vod-downloader/bin/yt-dlp-THIRD_PARTY_LICENSES.txt",
+      "sha256": "2f166f1cb628062ddffbad57d92bf0fd9bfb9c16a9bb642cbbbd7223435e646a",
+      "bytes": 1340
+    },
+    {
+      "path": "tools/sbs-vod-downloader/opera-extension/background.js",
+      "sha256": "bcdf385d767164eb7e03350803fe6899a5ed5008e5b0e6838ff30ef1b589a68d",
+      "bytes": 3618
+    },
+    {
+      "path": "tools/sbs-vod-downloader/opera-extension/content.js",
+      "sha256": "9a3bd5cec386f39cf69bdada9f17805299b4a4eae6e4db80c49cc7630da8bb67",
+      "bytes": 839
+    },
+    {
+      "path": "tools/sbs-vod-downloader/opera-extension/manifest.json",
+      "sha256": "a5df0fd9dff19d0c40d358acc624d154a5532640528295db711a2b072a98412a",
+      "bytes": 652
+    },
+    {
+      "path": "tools/sbs-vod-downloader/plugins/sbs/yt_dlp_plugins/postprocessor/sbs_fragments.py",
+      "sha256": "aead5b9b4bbe8558fdcfb1ba3fa094c62e063e748091e6d377c2a2f6c18b2686",
+      "bytes": 7114
+    },
+    {
+      "path": "tools/mbc-vod-downloader/bridge.cjs",
+      "sha256": "4b1f1dca1f3fb1bf7987fc225110586176672e3e11e7afc38aa67621b14431de",
+      "bytes": 6405
+    },
+    {
+      "path": "tools/mbc-vod-downloader/bridge.test.cjs",
+      "sha256": "10f817d66b5fc0918faa5af5fd636b4621479c85d68e2972fd54599916b7a25a",
+      "bytes": 1727
+    },
+    {
+      "path": "tools/mbc-vod-downloader/browser-check.cjs",
+      "sha256": "c3f60d08bfcd91d0e696065a5a6f451a2cab7e0c0f5d8298d216d707596769d2",
+      "bytes": 4282
+    },
+    {
+      "path": "tools/mbc-vod-downloader/browser-transport.test.cjs",
+      "sha256": "d67c8c62958ec95d668641ab8b20cc39d0ff6effbf1771742018409aededc542",
+      "bytes": 6409
+    },
+    {
+      "path": "tools/mbc-vod-downloader/build-portable.py",
+      "sha256": "ab5a07ad9088ddcc1e0509a4cf50f9d2a6cd821d299b4a030b37d5c170e632d2",
+      "bytes": 1985
+    },
+    {
+      "path": "tools/mbc-vod-downloader/catalog.cjs",
+      "sha256": "f758bfcf49a06bbb8fdaefe08620f262033865e3c8cb1a57e05c3485bffd2fd4",
+      "bytes": 2145
+    },
+    {
+      "path": "tools/mbc-vod-downloader/catalog.test.cjs",
+      "sha256": "444fd91b8ab6e02cf12d3a4848d601770738dfdb563b6436a4d578eac1c97b3b",
+      "bytes": 2261
+    },
+    {
+      "path": "tools/mbc-vod-downloader/core.cjs",
+      "sha256": "c193bfab70be8f3b5efb879b1c976d7b2178375dbb68b023927242c5b47cdd88",
+      "bytes": 7714
+    },
+    {
+      "path": "tools/mbc-vod-downloader/core.test.cjs",
+      "sha256": "925fa5a90ff583295a32d5c116619d55d343daaa9fd6b233592966be487948a4",
+      "bytes": 3106
+    },
+    {
+      "path": "tools/mbc-vod-downloader/html-entities.json",
+      "sha256": "506e754041dac86b5e1d73be3f9b479b0cc38b71e916af0ca32d8a8d96defedc",
+      "bytes": 32976
+    },
+    {
+      "path": "tools/mbc-vod-downloader/html-text.cjs",
+      "sha256": "bba55e545ee1c44056550bcec494e4b9cdb1b471f7d01e0d134a69c7f59b0906",
+      "bytes": 586
+    },
+    {
+      "path": "tools/mbc-vod-downloader/index.html",
+      "sha256": "1dc9f371abfa6c26d09508a506d68c81db28347f5735621a80c8d52e3bf3d515",
+      "bytes": 3897
+    },
+    {
+      "path": "tools/mbc-vod-downloader/live-media-check.cjs",
+      "sha256": "d01cacfd9e4710ab1127dc678e692d28f305720238ed771cd5dea870be791be7",
+      "bytes": 3110
+    },
+    {
+      "path": "tools/mbc-vod-downloader/main.cjs",
+      "sha256": "03603a212ddc19634ace96c690c22c21e095d60eeafcd2dd54c523886f6e71eb",
+      "bytes": 13656
+    },
+    {
+      "path": "tools/mbc-vod-downloader/media-relay.cjs",
+      "sha256": "ccc02aeb1225fdbf78efba2eadd9b9568a15115ca3d01fda7ee90fb06a7007bd",
+      "bytes": 9494
+    },
+    {
+      "path": "tools/mbc-vod-downloader/media-relay.test.cjs",
+      "sha256": "3c22a528ce5391482e6f1cbf0349fa8b8762f1f0b90c4784e1544434642433ff",
+      "bytes": 8383
+    },
+    {
+      "path": "tools/mbc-vod-downloader/media-smoke.cjs",
+      "sha256": "1fb052bea5519925c644a54010cebd517c23d3d0513e03ed0811930fd090d20f",
+      "bytes": 2722
+    },
+    {
+      "path": "tools/mbc-vod-downloader/package.json",
+      "sha256": "7790be66a78ced37052f9f939c8b0506007906816eaec175946138a24882523c",
+      "bytes": 288
+    },
+    {
+      "path": "tools/mbc-vod-downloader/preload.cjs",
+      "sha256": "50ec9587b4ae9611bb79889dc790f396d98b759cde296d758f483bda672eaa11",
+      "bytes": 514
+    },
+    {
+      "path": "tools/mbc-vod-downloader/process-runner.cjs",
+      "sha256": "454ff6d2f91b668c597af39ddd20f62a9b5fe3b61efd2239949756ffa532bd14",
+      "bytes": 2087
+    },
+    {
+      "path": "tools/mbc-vod-downloader/queue.cjs",
+      "sha256": "0313922ab1ef87816411fd9c43b85577afab3ce4212111a9380ac36b83102cae",
+      "bytes": 1956
+    },
+    {
+      "path": "tools/mbc-vod-downloader/queue.test.cjs",
+      "sha256": "2e6944f14a14d167424c13684db56d06f62d19bb86657d99bb39ac8b6ae1ca39",
+      "bytes": 1622
+    },
+    {
+      "path": "tools/mbc-vod-downloader/README_KO.md",
+      "sha256": "73c02ee1d5d2259fcdee4db3f1781ccf6c991cc5ccb084307ae4465fa83586a3",
+      "bytes": 10524
+    },
+    {
+      "path": "tools/mbc-vod-downloader/renderer.cjs",
+      "sha256": "01ceccb84c91a73eaef661d1be85adf81890e0f15c425f9b2d476edf4a05ac51",
+      "bytes": 6401
+    },
+    {
+      "path": "tools/mbc-vod-downloader/stability.test.cjs",
+      "sha256": "1c8aea2603eee9fa7d0239d39e2bf875c94c83019303fb9629ae45a6cb240d0b",
+      "bytes": 2955
+    },
+    {
+      "path": "tools/mbc-vod-downloader/state-updates.cjs",
+      "sha256": "b0fefe85942dfbcd2861228b262ea1ba7b6269e5492cf1fb99c64120a8bce02f",
+      "bytes": 601
+    },
+    {
+      "path": "tools/mbc-vod-downloader/style.css",
+      "sha256": "7c5c27ef3446d3a1d278f75fa4f10e53881cf5c2655f3958ad823085c656b43f",
+      "bytes": 2555
+    },
+    {
+      "path": "tools/mbc-vod-downloader/THIRD_PARTY.txt",
+      "sha256": "283b0e1d0e16d2451e9925e1ffee5eecac07aa47c1bd818ada1c74c8c0222d6d",
+      "bytes": 1147
+    },
+    {
+      "path": "tools/mbc-vod-downloader/fixtures/list.json",
+      "sha256": "4655af717b23257c5e2f960bb626a76c36d01bf29fba72c79831261dde7d4b37",
+      "bytes": 10648
+    },
+    {
+      "path": "tools/mbc-vod-downloader/fixtures/play.json",
+      "sha256": "4c1ebdd0a49b16d801017602c6d0a56170f6d8a5bda8c21181d567f7cf6e7dfe",
+      "bytes": 106
+    },
+    {
+      "path": "tools/mbc-vod-downloader/fixtures/player.json",
+      "sha256": "963866093100628c446b7f6594dd7a7b5702ee6a6ef0d50dc07c47cb0c1ab96a",
+      "bytes": 139
+    },
+    {
+      "path": "tools/mbc-vod-downloader/fixtures/program.html",
+      "sha256": "b476977876ddd4f119cf5d70a81ee91ef5a21731b2d8d53ad8a652adbcb46029",
+      "bytes": 18982
+    },
+    {
+      "path": "tools/mbc-vod-downloader/fixtures/view.html",
+      "sha256": "483c9a4140bfd8fd19829059eba12958e0181bdf6765532d0031589b93617252",
+      "bytes": 44984
+    },
+    {
+      "path": "tools/mbc-vod-downloader/opera-extension/background.js",
+      "sha256": "581680ed2ad925973e91e386e0cd7f310784d77fe733313519044f6450be21a5",
+      "bytes": 15351
+    },
+    {
+      "path": "tools/mbc-vod-downloader/opera-extension/content.js",
+      "sha256": "24e73749a55d4897028488b7dc94d0ca18d95a7c6359800ac0beea7a538125bf",
+      "bytes": 890
+    },
+    {
+      "path": "tools/mbc-vod-downloader/opera-extension/manifest.json",
+      "sha256": "f0d8772d28709fc9342cecf4d23d75aed61faac752e32157b93cd9a3ef919f60",
+      "bytes": 797
+    }
+  ]
+}

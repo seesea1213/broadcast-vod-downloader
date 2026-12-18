@@ -1,0 +1,7 @@
+{
+  "name": "broadcast-vod-electron-runtime",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Runtime-only installation directory preserving the original portable build paths",
+  "devDependencies": {"electron": "45.4.1"}
+}

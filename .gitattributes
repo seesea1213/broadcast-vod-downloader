@@ -1,0 +1,3 @@
+# Preserve the imported source bytes, including their existing line endings.
+# SOURCE_SNAPSHOT.json records hashes of the actual original files.
+* -text

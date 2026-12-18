@@ -1,0 +1,22 @@
+{
+  "checks": [
+    {
+      "app": "sbs",
+      "episodes": 1500,
+      "jobs": 1200,
+      "updates": 200,
+      "nodeReuse": "PASS",
+      "clearReleasesRows": "PASS",
+      "selectionAndStop": "PASS"
+    },
+    {
+      "app": "mbc",
+      "episodes": 1500,
+      "jobs": 1200,
+      "updates": 200,
+      "nodeReuse": "PASS",
+      "clearReleasesRows": "PASS",
+      "selectionAndStop": "PASS"
+    }
+  ]
+}
