@@ -9,21 +9,6 @@ function safeTitle(input){
  if(/^(?:con|prn|aux|nul|com\d|lpt\d)(?:\.|$)/i.test(title))title='_'+title;
  return title;
 }
-function outputFolder(root,ep){
- if(ep.flat)return root;
- const name=ep.programTitle;
- let subject=ep.series||ep.title;
- if(!name)return path.join(root,safeTitle(subject));
- const prefix='['+name+']';
- if(subject.startsWith(prefix))subject=subject.slice(prefix.length).trim();
- if(name==='다큐프라임')subject=subject.replace(/^(?:EBS\s*)?다큐\s*프라임\s*[-–—:]?\s*/i,'');
- else if(subject.startsWith(name)&&/^\s*[-–—:]/.test(subject.slice(name.length)))subject=subject.slice(name.length).replace(/^\s*[-–—:]\s*/,'');
- return path.join(root,safeTitle(prefix+' '+subject));
-}
-function episodeFileName(ep){
- if(ep.flat)return safeTitle('[지식채널e] '+ep.title.replace(/^\[지식채널[eⓔ]\]\s*/i,''));
- return safeTitle(ep.title)+(ep.documentary?'':ep.date?' ('+ep.date.replaceAll('-','.')+')':' ['+ep.id+']');
-}
 async function verify(file,size,seconds){
  if((await file.stat()).size!==size)throw Error('받은 파일 크기가 일치하지 않습니다.');
  const read=async(at,n)=>{const b=Buffer.alloc(n);if((await file.read(b,0,n,at)).bytesRead!==n)throw Error('MP4 헤더가 불완전합니다.');return b;};
@@ -91,8 +76,10 @@ async function download({video,job,fetch,signal,parallel=8,progress=()=>{}}){
   for(const i of completed)base+=Math.min(unit,size-i*unit);
   saved=base;
   const checkpoint=async()=>{
+   // Only mark ranges fully written before this sync. Other workers may finish while it runs.
+   const done=[...completed];
    await file.sync();
-   await fs.writeFile(meta+'.new',JSON.stringify({key,done:[...completed]}));
+   await fs.writeFile(meta+'.new',JSON.stringify({key,done}));
    await fs.rename(meta+'.new',meta);
   };
   let next=0;
@@ -125,9 +112,9 @@ async function download({video,job,fetch,signal,parallel=8,progress=()=>{}}){
    }
    completed.add(i);saved+=end-start+1;
    progress(saved,size,(saved-base)*1000/Math.max(1,Date.now()-started),count);
-   if(completed.size%8===0)await (writes=writes.then(checkpoint));
+   if(range&&signature&&completed.size<parts&&completed.size%Math.max(8,count)===0)await (writes=writes.then(checkpoint));
   }
-  const count=Math.min(parts,Math.max(1,Math.min(8,Math.floor(parallel)||1)));
+  const count=Math.min(parts,Math.max(1,Math.min(16,Math.floor(parallel)||1)));
   let failure;
   async function worker(){
    try{while(next<parts){const i=next++;if(!completed.has(i))await part(i);}}
@@ -135,7 +122,7 @@ async function download({video,job,fetch,signal,parallel=8,progress=()=>{}}){
   }
   await Promise.all(Array.from({length:count},worker));
   await writes;
-  if(failure){await checkpoint();throw failure;}
+  if(failure){if(range&&signature)await checkpoint();throw failure;}
   stop.throwIfAborted();
   await file.sync();
   try{await verify(file,size,video.seconds);}catch(e){await fs.rm(meta,{force:true});throw e;}
@@ -149,4 +136,4 @@ async function download({video,job,fetch,signal,parallel=8,progress=()=>{}}){
   await Promise.allSettled([fs.unlink(tmp),fs.unlink(meta)]);
  }finally{group.abort();await file?.close();}
 }
-module.exports={download,verify,episodeFileName,outputFolder};
+module.exports={download,verify,safeTitle};

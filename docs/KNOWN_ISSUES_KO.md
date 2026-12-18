@@ -7,11 +7,11 @@
 | SBS 다운로더 | `node scripts/test.cjs sbs` | 34개 통과 |
 | MBC 다운로더 | `node scripts/test.cjs mbc` | 44개 통과 |
 | ODK 다운로더 | `node scripts/test.cjs odk` | 31개 통과 |
-| EBS 다운로더 | `node scripts/test.cjs ebs` | 9개 통과 |
-| 클라이언트 없는 업로더 | `python scripts/test-uploaders.py` | MBC 7개·SBS 6개 통과, 각각 5개 건너뜀 |
-| 로컬 클라이언트를 이용하는 모의 검사 포함 | `python scripts/test-uploaders.py --require-client` | MBC 12개·SBS 11개 통과 |
+| EBS 다운로더 | `node scripts/test.cjs ebs` | 기본 19개 통과, `EBS_SPEED_TEST=1` 사용 시 20개 통과 |
+| 클라이언트 없는 업로더 | `python scripts/test-uploaders.py` | MBC 7개·SBS 6개·EBS 10개 통과, 각각 5개 건너뜀 |
+| 로컬 클라이언트를 이용하는 모의 검사 포함 | `python scripts/test-uploaders.py --require-client` | MBC 12개·SBS 11개·EBS 15개 통과 |
 
-마지막 두 행은 같은 검사 묶음의 실행 조건이 다릅니다. [준비 절차](HANDOFF_KO.md)를 참고하세요. GitHub Actions의 `Source tests`는 Windows·Linux에서 Node 검사만 실행합니다. 업로더의 `smoke.cjs`는 실제 게시판이나 로컬 기록에 접근할 수 있어 기본 검사에서 제외합니다.
+마지막 두 행은 같은 검사 묶음의 실행 조건이 다릅니다. [준비 절차](HANDOFF_KO.md)를 참고하세요. GitHub Actions의 `Source tests`는 Windows·Linux에서 Node 검사와 외부 클라이언트 없는 Python 검사를 실행합니다. 업로더의 `smoke.cjs`는 실제 게시판이나 로컬 기록에 접근할 수 있어 기본 검사에서 제외합니다.
 
 ## 점검 순서
 
@@ -24,6 +24,8 @@
 이번 소스 인수인계에서는 실계정 로그인, 장시간 방송 전송, 실제 게시·FTP 전송, 운영 File7 백업·원본 삭제를 실행하지 않았습니다. [초기판 조사 기록](https://github.com/seesea1213/broadcast-vod-downloader/blob/3e930186e8d7f0dcc2cee5ecc1b9a3be9b153308/docs/KNOWN_ISSUES_KO.md), [MBC 0.2.0 설계 기록](MBC_AUTO_DOWNLOAD_PLAN_KO.md), [기존 검증 자료](validation/)는 당시 버전의 참고 자료입니다.
 
 ## ODK와 EBS
+
+- EBS의 일부 옛 방송은 다시보기 페이지에 공통 이미지와 제목만 있습니다. 전용 정보를 찾지 못하면 공식 주소를 지정하거나 직접 이미지와 소개를 입력하세요. [운영 제한과 시험](EBS_HANDOFF_KO.md)을 확인하세요.
 
 - ODK의 방송사 자료는 배포 시점의 목록입니다. 신규 프로그램, 동명 작품, 빠진 회차와 공식 사이트의 응답 변경은 제목 조회에 영향을 줍니다. ODK에서 제공한 공개일과 실제 방송일은 다를 수 있습니다.
 - EBS의 연작 번호가 없는 경우 방송 주와 제목으로 묶으므로 특집·휴방 주간은 분류를 확인하세요. MP4 서버가 구간 요청을 지원하지 않으면 한 연결로 받습니다. Opera 재생과 PC 회선에서의 파일 전송은 별도로 확인해야 합니다.

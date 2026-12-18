@@ -9,9 +9,10 @@ import tempfile
 base = Path(__file__).resolve().parents[1] / "tools"
 parser = argparse.ArgumentParser()
 parser.add_argument("--require-client", action="store_true", help="Fail if the File7 mock tests cannot run")
+parser.add_argument("--station", choices=("mbc", "sbs", "ebs"), help="Run a single uploader")
 args = parser.parse_args()
 failed = False
-for station in ("mbc", "sbs"):
+for station in ([args.station] if args.station else ("mbc", "sbs", "ebs")):
     root = base / (station + "-year-uploader")
     print(f"\n=== {station.upper()} uploader ===", flush=True)
     if args.require_client and not any(p.is_file() for p in (root / 'client.zip', root / 'out/client.zip')):

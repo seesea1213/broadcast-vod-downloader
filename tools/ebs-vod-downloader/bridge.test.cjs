@@ -2,17 +2,21 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs'),path=require('node:path');
 const {OperaBridge,replayURL}=require('./bridge.cjs');
 const {parseVideo,arrange}=require('./api.cjs');
-const {episodeFileName,outputFolder}=require('./media.cjs');
+const {rootPath,sortRows,plan}=require('./annual.cjs');
 const ext=fs.existsSync(path.join(__dirname,'opera-extension'))?path.join(__dirname,'opera-extension'):path.join(__dirname,'../opera-extension');
 const base='https://worldtrip.ebs.co.kr',episode=base+'/worldtrip/replayView?courseId=BP0PAPD0000000013&stepId=01BP0PAPD0000000013&lectId=123';
-test('multiple presentations use a single bracketed parent, single episodes retain dated files',()=>{
+test('a series stays selectable, both series and standalone episodes use dated files',()=>{
  const p={title:'세계테마기행',step:'01BP0PAPD0000000013'};
- const group=arrange(p,['삼대(三代)가 산다!','풍요로운 가을 밥상','남부의 숨은 보물찾기','가을 수확 여행'].map((t,i)=>({page:episode,date:'2026.11.'+(26-i),title:'가을엔 타이완, 맛있는 발견 '+t})));
- for(const ep of group)assert.equal(outputFolder('',ep),'[세계테마기행] 가을엔 타이완, 맛있는 발견 삼대(三代)가 산다!');
- const ep={title:'영광, 공연예술을 만나다',programTitle:'고향민국',date:'2026.07.16'};
- assert.equal(outputFolder('',ep),'[고향민국] 영광, 공연예술을 만나다');
- assert.equal(episodeFileName(ep),'영광, 공연예술을 만나다 (2026.07.16)');
- assert.equal(outputFolder('',{series:'특집 다큐 - 청춘',programTitle:'특집 다큐'}),'[특집 다큐] 청춘');
+ const group=arrange(p,['삼대(三代)가 산다!','풍요로운 가을 밥상','남부의 숨은 보물찾기','가을 수확 여행'].map((t,i)=>({id:String(i),page:episode,date:'2026.11.'+(26-i),title:'가을엔 타이완, 맛있는 발견 '+t})));
+ const settings={folder:'root',programFolders:{}};
+ for(const ep of sortRows(group)){
+  assert.equal(ep.series,'가을엔 타이완, 맛있는 발견 삼대(三代)가 산다!');
+  assert.equal(ep.seriesId,group[0].seriesId);
+  assert.equal(plan(ep,p,rootPath(p,settings),{}).final,path.join('root','세계테마기행','2026',ep.date+' '+ep.title+'.mp4'));
+ }
+ const [ep]=sortRows([{id:'1',title:'영광, 공연예술을 만나다',programTitle:'고향민국',date:'2026.07.16'}]);
+ const program={id:'trip',title:'고향민국'};
+ assert.equal(plan(ep,program,rootPath(program,settings),{}).final,path.join('root','고향민국','2026','2026-07-16 영광, 공연예술을 만나다.mp4'));
 });
 test('extension pairing, page selection, two parallel requests, preview rejection and tab reuse',async t=>{
  const bridge=new OperaBridge();await bridge.start();t.after(()=>bridge.close());

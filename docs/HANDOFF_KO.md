@@ -2,7 +2,7 @@
 
 2026-12-18 기준입니다. [앱·확장 버전과 사용법](../README.md) 및 [변경 규칙](../AGENTS.md)을 함께 확인하세요.
 
-ODK 0.1.4와 EBS 0.2.0은 [ODK·EBS 개발 안내](ODK_EBS_KO.md)에서 시작하세요. 두 앱은 `node scripts/test.cjs odk ebs`로 함께 검사할 수 있습니다. 아래 연도별 게시·백업 절차는 SBS·MBC에만 해당합니다.
+EBS 다운로더 0.3.1과 EBS 업로더 0.1.0은 **[EBS 전용 개발 안내](EBS_HANDOFF_KO.md)**에서 시작하세요. ODK 0.1.4는 [ODK·EBS 개발 안내](ODK_EBS_KO.md)를 참고하세요. 연도별 게시·백업 절차는 SBS·MBC·EBS에 적용됩니다.
 
 ## 1. 동료에게 보낼 첫 요청
 
@@ -59,7 +59,7 @@ python tools/mbc-vod-downloader/build-portable.py
 
 ## 4. Windows 업로더 준비
 
-기본 검사에는 이 절의 준비가 필요 없습니다. 실제 연동에는 사용 권한이 있는 H-DISK Folder Uploader 릴리스 `20797fe6a015`와 별도 File7 작업자가 필요합니다. 두 업로더는 독립 실행되며 공용 업로더의 계정 설정과 백업 인프라를 이용합니다.
+기본 검사에는 이 절의 준비가 필요 없습니다. 실제 연동에는 사용 권한이 있는 H-DISK Folder Uploader 릴리스 `20797fe6a015`와 별도 File7 작업자가 필요합니다. 세 업로더는 독립 실행되며 공용 업로더의 계정 설정과 백업 인프라를 이용합니다.
 
 - `build.py`가 `D:\H-DISK Folder Uploader\H-DISK-Folder-Uploader-20797fe6a015.exe`의 전체 SHA-256과 CPython 3.12를 확인한 뒤 각 앱의 `out/client.zip`을 만듭니다. 파일이 없거나 버전이 다르면 담당자에게 일치하는 배포본을 요청하세요. 체크섬 검사를 유지합니다.
 - Windows용 CPython 3.12 전체 설치본과 Pillow가 필요합니다. 포터블 빌드는 `sys.base_prefix\Lib\site-packages\PIL`을 복사하므로 해당 기본 설치본에 Pillow가 있어야 합니다. `BROADCAST_PYTHON`은 개발 모드에서 사용할 Python 실행 파일의 절대 경로입니다.

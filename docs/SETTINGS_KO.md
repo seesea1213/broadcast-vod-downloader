@@ -8,7 +8,9 @@
 | MBC 다운로더 | `%APPDATA%\MBC 회차 다운로더\official-v2.json` | 폴더, 화질, 공식 전송과 완료 내역 |
 | SBS 업로더 | `%APPDATA%\SBS 연도별 업로더\drafts.json` | 제목·소개·게시판 초안 |
 | MBC 업로더 | `%APPDATA%\MBC 연도별 업로더\drafts.json` | 제목·소개·게시판 초안 |
-| 각 업로더 | `%LOCALAPPDATA%\SBS Year Uploader` 또는 `%LOCALAPPDATA%\MBC Year Uploader` | 메타데이터 캐시와 `registrations\<키>\record.json` 게시 장부 |
+| EBS 다운로더 | `%APPDATA%\EBS 다큐·기행 다운로더\annual-v1.json` | 작업과 완료 기록, 연도별 폴더와 설정 |
+| EBS 업로더 | `%APPDATA%\EBS 연도별 업로더\drafts.json` | 제목·소개·게시판 초안 |
+| 각 업로더 | `%LOCALAPPDATA%\SBS Year Uploader` 또는 `%LOCALAPPDATA%\MBC Year Uploader`, `%LOCALAPPDATA%\EBS Year Uploader` | 메타데이터 캐시와 `registrations\<키>\record.json` 게시 장부 |
 | H-DISK | `D:\H-DISK Folder Uploader\accounts\<Windows 사용자>\uploader.ini` | 외부 프로그램의 계정과 FTP 설정 |
 | File7 | `%LOCALAPPDATA%\H-DISK Folder Uploader\queue` | 외부 백업 작업자가 읽는 대기열 |
 
@@ -29,4 +31,4 @@
 
 ## ODK와 EBS
 
-두 앱은 각각 Electron의 `userData` 아래 `settings.json`에 설정을 저장합니다. ODK의 앱 이름은 `ODK 본편 다운로더`이며 방송별 `programFolders`와 별도 `official-title-cache.json`을 사용합니다. EBS의 앱 이름은 `EBS 다큐·기행 다운로더`이며 공통 `folder`, 완료 기록, 같은 이름이 겹칠 때 사용하는 `names`를 저장합니다. 각 PC의 경로와 계정 정보는 새로 설정합니다. 로컬 캐시와 Opera 세션은 ODK·EBS 소스에 포함되지 않습니다.
+EBS 0.3.1은 `annual-v1.json`이 없을 때 이전 `settings.json`을 읽습니다. 이후 설정과 작업은 `annual-v1.json`에 저장합니다. ODK는 Electron의 `userData` 아래 `settings.json`을 사용합니다. ODK의 앱 이름은 `ODK 본편 다운로더`이며 방송별 `programFolders`와 별도 `official-title-cache.json`을 사용합니다. EBS의 앱 이름은 `EBS 다큐·기행 다운로더`이며 공통 `folder`, 완료 기록, 같은 이름이 겹칠 때 사용하는 `names`를 저장합니다. 각 PC의 경로와 계정 정보는 새로 설정합니다. 로컬 캐시와 Opera 세션은 ODK·EBS 소스에 포함되지 않습니다.
