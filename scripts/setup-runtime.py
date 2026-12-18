@@ -57,3 +57,14 @@ if not (mbc / 'ffmpeg.exe').is_file() or digest(mbc / 'ffmpeg.exe') != manifest[
     shutil.copyfile(destination / 'ffmpeg.exe', temporary)
     temporary.replace(mbc / 'ffmpeg.exe')
 print('Installed MBC development FFmpeg in', mbc)
+
+# ODK development mode resolves runtime tools beside its own main.cjs.
+odk = root / 'tools' / 'odk-vod-downloader' / 'bin'
+odk.mkdir(parents=True, exist_ok=True)
+for name, expected in manifest['files'].items():
+    output = odk / name
+    if not output.is_file() or digest(output) != expected['sha256']:
+        temporary = output.with_suffix(output.suffix + '.installing')
+        shutil.copyfile(destination / name, temporary)
+        temporary.replace(output)
+print('Installed ODK development tools in', odk)

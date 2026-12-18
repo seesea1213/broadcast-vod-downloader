@@ -1,0 +1,17 @@
+This application includes the following third-party tools. No affiliation with OnDemandKorea is implied.
+
+Electron: MIT. Runtime LICENSE and LICENSES.chromium.html are included alongside the executable.
+Source: https://github.com/electron/electron
+
+yt-dlp: https://github.com/yt-dlp/yt-dlp
+Windows executable: https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp.exe
+License and included dependency notices: resources/app/bin/yt-dlp-THIRD_PARTY_LICENSES.txt
+Exact release version is recorded in resources/app/bin/versions.txt.
+Source for that version: https://github.com/yt-dlp/yt-dlp/releases (source archive for the recorded version).
+
+FFmpeg: GPL; see resources/app/bin/FFmpeg-LICENSE.txt.
+Windows essentials build from https://www.gyan.dev/ffmpeg/builds/
+Distribution archive: https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip
+Exact version, build configuration and compiler information are recorded in resources/app/bin/versions.txt.
+FFmpeg source and GPL notices: https://ffmpeg.org/download.html and https://ffmpeg.org/legal.html
+Build scripts and dependency versions: https://github.com/GyanD/codexffmpeg

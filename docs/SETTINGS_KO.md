@@ -26,3 +26,7 @@
 4. 다운로더는 `state=done`이며 `postId`와 `archiveId`가 있는 장부의 `episodeIds`를 읽어 이미 게시된 회차를 제외합니다. 다른 PC나 다른 업로더의 등록 이력은 자동으로 합쳐지지 않습니다.
 
 영상, 개인 설정, 인증 정보, 브라우저 프로필, 상태 파일과 외부 클라이언트는 공유 대상에서 제외합니다. 초기판 설정을 설명한 [이전 문서](https://github.com/seesea1213/broadcast-vod-downloader/blob/3e930186e8d7f0dcc2cee5ecc1b9a3be9b153308/docs/SETTINGS_KO.md)는 마이그레이션 참고용입니다.
+
+## ODK와 EBS
+
+두 앱은 각각 Electron의 `userData` 아래 `settings.json`에 설정을 저장합니다. ODK의 앱 이름은 `ODK 본편 다운로더`이며 방송별 `programFolders`와 별도 `official-title-cache.json`을 사용합니다. EBS의 앱 이름은 `EBS 다큐·기행 다운로더`이며 공통 `folder`, 완료 기록, 같은 이름이 겹칠 때 사용하는 `names`를 저장합니다. 각 PC의 경로와 계정 정보는 새로 설정합니다. 로컬 캐시와 Opera 세션은 ODK·EBS 소스에 포함되지 않습니다.

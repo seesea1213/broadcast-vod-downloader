@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "EBS 다큐·기행 Opera 연동",
+  "version": "0.2.0",
+  "description": "선택한 EBS 회차의 재생 정보를 이 PC의 EBS 다운로더에 전달합니다.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://worldtrip.ebs.co.kr/*",
+    "https://docuprime.ebs.co.kr/*",
+    "https://jisike.ebs.co.kr/*",
+    "http://127.0.0.1/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://worldtrip.ebs.co.kr/*",
+        "https://docuprime.ebs.co.kr/*",
+        "https://jisike.ebs.co.kr/*",
+        "http://127.0.0.1/ebs-connect*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_end"
+    }
+  ]
+}

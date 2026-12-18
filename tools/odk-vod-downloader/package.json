@@ -1,0 +1,9 @@
+{
+  "name": "odk-vod-downloader",
+  "version": "0.1.4",
+  "private": true,
+  "main": "main.cjs",
+  "scripts": {
+    "test": "node --test *.test.cjs"
+  }
+}

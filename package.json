@@ -3,7 +3,7 @@
   "version": "2026.12.18",
   "private": true,
   "license": "UNLICENSED",
-  "description": "SBS·MBC 연도별 다운로더와 업로더 개발 소스",
+  "description": "SBS·MBC·ODK·EBS 다운로더와 SBS·MBC 연도별 업로더 개발 소스",
   "engines": {
     "node": ">=22"
   },
@@ -15,6 +15,10 @@
     "start:sbs": "node scripts/start.cjs sbs",
     "start:mbc": "node scripts/start.cjs mbc",
     "start:sbs-upload": "node scripts/start.cjs sbs-upload",
-    "start:mbc-upload": "node scripts/start.cjs mbc-upload"
+    "start:mbc-upload": "node scripts/start.cjs mbc-upload",
+    "test:odk": "node scripts/test.cjs odk",
+    "test:ebs": "node scripts/test.cjs ebs",
+    "start:odk": "node scripts/start.cjs odk",
+    "start:ebs": "node scripts/start.cjs ebs"
   }
 }

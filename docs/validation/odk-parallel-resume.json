@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-18",
+  "command": "node tools/odk-vod-downloader/fragment-smoke.cjs",
+  "checks": [
+    {
+      "parallelDownload": "PASS",
+      "seconds": 24,
+      "peakRequests": 8,
+      "peakFragmentFiles": 8,
+      "mp4Container": "PASS"
+    },
+    {
+      "missingSegmentFails": "PASS",
+      "error": "ERROR: fragment 13 not found, unable to continue"
+    },
+    {
+      "resumeAfterFailure": "PASS",
+      "committedFragments": 12,
+      "uncommittedTailRecovery": "PASS",
+      "durationSeconds": 24,
+      "decodedFrameHashesMatch": "PASS"
+    }
+  ]
+}

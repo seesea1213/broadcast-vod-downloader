@@ -1,0 +1,9 @@
+{
+  "name": "ebs-vod-downloader",
+  "version": "0.2.0",
+  "private": true,
+  "main": "main.cjs",
+  "scripts": {
+    "test": "node --test *.test.cjs"
+  }
+}

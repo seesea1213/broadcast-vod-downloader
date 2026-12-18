@@ -2,6 +2,8 @@
 
 2026-12-18 기준입니다. [앱·확장 버전과 사용법](../README.md) 및 [변경 규칙](../AGENTS.md)을 함께 확인하세요.
 
+ODK 0.1.4와 EBS 0.2.0은 [ODK·EBS 개발 안내](ODK_EBS_KO.md)에서 시작하세요. 두 앱은 `node scripts/test.cjs odk ebs`로 함께 검사할 수 있습니다. 아래 연도별 게시·백업 절차는 SBS·MBC에만 해당합니다.
+
 ## 1. 동료에게 보낼 첫 요청
 
 > https://github.com/seesea1213/broadcast-vod-downloader 를 작업 폴더에 복제하고 AGENTS.md, docs/HANDOFF_KO.md, 담당 앱의 README_KO.md를 읽어줘. 기존 작업이 있으면 보존하고 새 codex/ 브랜치에서 시작해줘. node scripts/test.cjs와 python scripts/test-uploaders.py를 먼저 실행하고 실패와 건너뛴 항목을 구분해줘. 실제 계정 사용, 영상 다운로드, 게시, 백업, 원본 삭제 없이 내가 지정한 기능만 수정하고 회귀 검사를 추가해줘. 변경 파일과 검사 결과, 추가로 필요한 외부 구성 요소를 한국어로 설명해줘.

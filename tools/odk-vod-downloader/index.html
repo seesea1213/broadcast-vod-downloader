@@ -1,0 +1,18 @@
+<!doctype html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'"><title>ODK 본편 다운로더</title><link rel="stylesheet" href="style.css"></head>
+<body><header><button id="back">뒤로</button><button id="forward">앞으로</button><button id="home">홈</button><button id="reload">새로고침</button><input id="url" aria-label="ODK 사이트 주소" value="https://www.ondemandkorea.com/"><button id="go">이동</button></header><aside>
+<h1>ODK 본편 다운로더 <small>v0.1.4</small></h1>
+<p class="hint">내장 브라우저에서 방송 선택 → 체크한 회차의 광고 삽입 전 본편 주소로 병렬 다운로드합니다.</p>
+
+<p id="connected" role="status">내장 브라우저 준비 중</p>
+<p class="hint">왼쪽에서 방송을 선택하면 전체 회차를 불러옵니다. 방송별 폴더를 지정하고 필요한 회차만 체크하세요.</p>
+<div class="row"><button id="load" class="primary">현재 프로그램 전체 회차</button><button id="cancelList" hidden>목록 중단</button></div>
+<div id="message" role="status"></div>
+<section><div class="row"><button id="folder">기본 저장 폴더</button><button id="programFolder">이 방송 저장 폴더</button><button id="openFolder">폴더 열기</button></div><p id="folderPath" class="path">저장 폴더를 선택해주세요.</p><p id="programFolderPath" class="path"></p>
+<div class="row wrap"><label>동시 방송 수 <input id="parallelPrograms" type="number" value="2" max="2" min="1" step="1"></label><label>회차별 동시 조각 수 <input id="concurrent" type="number" value="8" max="8" min="1" step="1"></label><button id="ffmpeg">FFmpeg 선택</button></div><p id="runningCount" class="hint"></p><p class="hint">한 방송에서 회차를 추가한 뒤 왼쪽에서 다른 방송을 열어 추가하세요. 방송별 한 회차씩 동시에 받고, 지정한 저장 폴더로 각각 저장합니다.</p></section>
+<section><div class="row"><strong id="program">전체 회차 목록</strong><span id="count"></span></div><input id="search" placeholder="회차 번호 또는 제목 검색" aria-label="회차 검색">
+<div class="row wrap"><button id="all">표시 회차 전체 체크</button><button id="none">전체 해제</button><button id="invert" title="현재 표시된 회차의 체크 상태를 반대로 바꿉니다.">선택 반전</button><button id="older">선택 회차부터 이전 회차 체크</button></div>
+<p class="hint">회차 제목을 눌러 기준 회차를 선택하세요. 체크박스로 개별 선택도 가능합니다.</p><div id="episodes" class="list" role="list"></div>
+<div class="row"><button id="start" class="primary">체크한 회차 다운로드 (0건)</button><button id="link">선택 회차 주소 저장</button></div></section>
+<section><div class="row"><strong>작업 목록</strong><button id="stop">전체 다운로드 중단</button><button id="clear">끝난 작업 지우기</button></div><div id="jobs"></div></section>
+<p class="hint">파일명은 ‘회차 제목 (YYYY.MM.DD).mp4’로 저장합니다. 방송사 공식 제목과 방송일을 우선하며, 확인할 수 없는 항목은 ODK 정보로 보완합니다. 제목이 없으면 프로그램명을 사용합니다.</p>
+</aside><script src="renderer.cjs"></script></body></html>

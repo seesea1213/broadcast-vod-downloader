@@ -6,6 +6,8 @@
 |---|---|---|
 | SBS 다운로더 | `node scripts/test.cjs sbs` | 34개 통과 |
 | MBC 다운로더 | `node scripts/test.cjs mbc` | 44개 통과 |
+| ODK 다운로더 | `node scripts/test.cjs odk` | 31개 통과 |
+| EBS 다운로더 | `node scripts/test.cjs ebs` | 9개 통과 |
 | 클라이언트 없는 업로더 | `python scripts/test-uploaders.py` | MBC 7개·SBS 6개 통과, 각각 5개 건너뜀 |
 | 로컬 클라이언트를 이용하는 모의 검사 포함 | `python scripts/test-uploaders.py --require-client` | MBC 12개·SBS 11개 통과 |
 
@@ -20,3 +22,9 @@
 - **게시 이후 백업 대기** — File7 작업자와 저장소 연결을 확인하세요. 재게시와 장부 초기화를 피하세요. [파일 위치와 삭제 시점](SETTINGS_KO.md)을 먼저 읽으세요.
 
 이번 소스 인수인계에서는 실계정 로그인, 장시간 방송 전송, 실제 게시·FTP 전송, 운영 File7 백업·원본 삭제를 실행하지 않았습니다. [초기판 조사 기록](https://github.com/seesea1213/broadcast-vod-downloader/blob/3e930186e8d7f0dcc2cee5ecc1b9a3be9b153308/docs/KNOWN_ISSUES_KO.md), [MBC 0.2.0 설계 기록](MBC_AUTO_DOWNLOAD_PLAN_KO.md), [기존 검증 자료](validation/)는 당시 버전의 참고 자료입니다.
+
+## ODK와 EBS
+
+- ODK의 방송사 자료는 배포 시점의 목록입니다. 신규 프로그램, 동명 작품, 빠진 회차와 공식 사이트의 응답 변경은 제목 조회에 영향을 줍니다. ODK에서 제공한 공개일과 실제 방송일은 다를 수 있습니다.
+- EBS의 연작 번호가 없는 경우 방송 주와 제목으로 묶으므로 특집·휴방 주간은 분류를 확인하세요. MP4 서버가 구간 요청을 지원하지 않으면 한 연결로 받습니다. Opera 재생과 PC 회선에서의 파일 전송은 별도로 확인해야 합니다.
+- 기본 테스트는 오프라인으로 진행합니다. 실제 로그인, 지역별 접속 및 전체 회차 장시간 전송은 이번 공개 작업에서 검증하지 않았습니다.

@@ -31,3 +31,7 @@ settings.json
 .env
 .env.*
 !examples/**
+.tmp/
+.odk-work/
+tools/odk-vod-downloader/bin/
+official-title-cache.json
